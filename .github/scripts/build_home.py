@@ -168,7 +168,9 @@ def prossimo_inizio(pagina, dati, date, oggi, lang):
     # desktop bar
     pagina = sostituisci_widget(pagina, "b259213",
                                 '<span style="font-size:.58em">' + titolo + "</span>")
-    pagina = sostituisci_widget(pagina, "38f8ffd", span("breve", primo.strftime("%d.%m.%Y"))
+    # desktop: label, date and next dates are one block in one column (the label column is hidden)
+    pagina = sostituisci_widget(pagina, "38f8ffd", f'<span class="ali-ni-label">{titolo}</span>'
+                                + span("lungo", lungo(primo, lang))
                                 + f'<span class="ali-ni-poi">{span("poi", poi)}</span>')
     pagina = sostituisci_widget(pagina, "139c2fa", barra)
     pagina = pulsante(pagina, "d4e7e8d", t["pulsante"], t["url"])
@@ -226,6 +228,13 @@ def prossimo_inizio(pagina, dati, date, oggi, lang):
            ".elementor-element-2c917f6 .elementor-element-38f8ffd .elementor-heading-title{font-size:24px!important}"
            ".elementor-element-38f8ffd .ali-ni-poi{font-size:15px}"
            ".ali-ni-altre{font-size:16px;flex-basis:140px;min-width:140px}}"
+           # desktop: two columns. Label + dates on the left, sentence + button on the right
+           ".elementor-element-2c917f6 .elementor-element-fbdcc07{display:none!important}"
+           ".elementor-element-38f8ffd{text-align:left!important}"
+           ".elementor-element-38f8ffd .ali-ni-label{display:block;margin-bottom:8px;font-size:15px;line-height:1.3;"
+           "letter-spacing:.16em;font-weight:300;color:var(--e-global-color-f809fb7)}"
+           ".elementor-element-38f8ffd .ali-ni-poi{max-width:none!important;margin-left:0!important}"
+           "@media(max-width:1365px){.elementor-element-38f8ffd .ali-ni-label{font-size:13px;letter-spacing:.12em}}"
            "</style>\n")
     js = SCRIPT_START + "\n" + css + "<script>(function(){var D=" + json.dumps([d.isoformat() for d in date]) \
         + ",M=" + json.dumps(MESI[lang], ensure_ascii=False) + ",L=" + json.dumps(lang) \
