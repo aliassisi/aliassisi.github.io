@@ -36,7 +36,7 @@ var T=IT?{
   incluse:'Incluso ogni settimana del corso',speciali:'Attività speciali durante il soggiorno',
   nessuna_attivita:'In queste date non ci sono attività speciali.',
   riepilogo:'Riepilogo dei costi',fine:'Fine',scegli_data:'Scegli una data di inizio',
-  nessun_alloggio:'Nessun alloggio',su_richiesta:'su richiesta',prezzo_su_richiesta:'Su richiesta',totale:'Totale stimato',
+  nessun_alloggio:'Nessun alloggio',totale:'Totale stimato',
   nota_prezzi:'I prezzi sono indicativi. Vale il costo confermato all’iscrizione.',
   continua:'Continua con l’iscrizione',contatta:'Contattaci per informazioni',
   oggetto_info:'Richiesta di informazioni',info_intro:'Vorrei informazioni su questa configurazione:',info_domanda:'La mia domanda:',
@@ -103,7 +103,7 @@ var T=IT?{
   incluse:'Included every week of your course',speciali:'Special activities during your stay',
   nessuna_attivita:'No special activities are scheduled in these dates.',
   riepilogo:'Cost summary',fine:'End',scegli_data:'Select a start date',
-  nessun_alloggio:'No accommodation',su_richiesta:'on request',prezzo_su_richiesta:'On request',totale:'Total estimate',
+  nessun_alloggio:'No accommodation',totale:'Total estimate',
   nota_prezzi:'Prices are indicative. The cost confirmed on enrolment applies.',
   continua:'Continue to enrolment',contatta:'Contact us for information',
   oggetto_info:'Information request',info_intro:'I would like information about this configuration:',info_domanda:'My question:',
@@ -447,7 +447,6 @@ function renderAlloggi(){
     var pl='—';
     if(a.camere.length){var r=a.id===S.alloggio?camera():a.camere[0];pl=eur(prezzoAlloggio(r.prezzi,w))+' '+T.stima;}
     else if(a.prezzi)pl=eur(prezzoAlloggio(a.prezzi,w))+' '+T.stima;
-    else if(a.su_richiesta)pl=T.prezzo_su_richiesta;
     var sel=a.id===S.alloggio,d=document.createElement('div');
     d.className='cfg-card'+(sel?' selected':'');d.setAttribute('role','button');d.tabIndex=0;
     d.onclick=function(){S.alloggio=a.id;if(a.camere.length&&!a.camere.some(function(r){return r.id===S.camera;}))S.camera=a.camere[0].id;aggiorna();};
@@ -475,7 +474,7 @@ function renderAlloggi(){
     });
     sub.appendChild(box2);
   }
-  if(a.su_richiesta)nota.textContent=a.nota_lunga;
+  if(a.senza_prezzo)nota.textContent=a.nota_lunga;
   else if(a.id!=='nessuno')nota.textContent=fmt(T.stima_nota,{n:settimane(w)})+(a.id==='indipendente'?' '+T.indip_nota:'')+' '+T.alloggio_giorno_prima;
 }
 
@@ -531,8 +530,8 @@ function voci(){
   if(inSede(c)){
     var a=alloggio();
     if(a.id==='nessuno')v.push([T.nessun_alloggio,'',null]);
-    /* Prezzo su richiesta: nessun importo (non entra nel totale); il quarto campo è il testo da mostrare. */
-    else if(a.su_richiesta)v.push([a.nome,settimane(w),null,T.su_richiesta]);
+    /* Senza prezzo (il monastero): nessun importo, non entra nel totale. */
+    else if(a.senza_prezzo)v.push([a.nome,settimane(w),null]);
     else v.push([a.nome+(a.camere.length?' · '+camera().nome:''),settimane(w)+', '+T.stima,prezzoAlloggioScelto(w)]);
     S.extra.forEach(function(id){var e=extra(id);v.push([e.nome,e.nota,e.prezzo]);});
   }
@@ -545,7 +544,7 @@ function renderRiepilogo(){
   if(a){h+=riga(T.inizio,'',esc(giorno(a)));if(b)h+=riga(T.fine,'',esc(giorno(b)));}
   else h+='<div class="cfg-sum-row"><span class="slbl">'+T.inizio+'</span><span class="sv" style="color:#999;font-weight:400">'+T.scegli_data+'</span></div>';
   if(c.tipo==='settimane')h+=riga(T.durata,'',settimane(S.settimane));
-  voci().forEach(function(x){h+=riga(x[0],x[1],x[2]===null?(x[3]?esc(x[3]):'—'):eur(x[2]));});
+  voci().forEach(function(x){h+=riga(x[0],x[1],x[2]===null?'—':eur(x[2]));});
   $('cfg-sum-lines').innerHTML=h;
   $('cfg-total').textContent=eur(totale());
   var chiuso=passato(c);
@@ -677,7 +676,7 @@ function testoConfig(x){
   l(T.corso,x.corso_nome+' ['+x.corso+']');l(T.tema,x.tema);
   l(T.inizio,x.inizio?giorno(fromIso(x.inizio)):'');l(T.fine,x.fine?giorno(fromIso(x.fine)):'');
   r.push('');
-  x.voci.forEach(function(v){r.push('- '+v[0]+(v[1]?' ('+v[1]+')':'')+(v[2]===null?(v[3]?': '+v[3]:''):': '+eur(v[2])));});
+  x.voci.forEach(function(v){r.push('- '+v[0]+(v[1]?' ('+v[1]+')':'')+(v[2]===null?'':': '+eur(v[2])));});
   l(T.totale,eur(x.totale));
   return r;
 }
