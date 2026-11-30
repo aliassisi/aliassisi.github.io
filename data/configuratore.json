@@ -23,7 +23,12 @@
      ]},
     {"id": "indipendente", "icona": "ti-door", "prezzi": {"2": 460, "4": 860},
      "it": {"nome": "Appartamento indipendente", "nota": "Uso esclusivo, con cucina"},
-     "en": {"nome": "One-bedroom flat", "nota": "Sole use, self-catering"}}
+     "en": {"nome": "One-bedroom flat", "nota": "Sole use, self-catering"}},
+    {"id": "monastero", "icona": "ti-building-church", "senza_prezzo": true,
+     "it": {"nome": "Monastero", "nota": "Ospitalità religiosa",
+            "nota_lunga": "Costi e disponibilità cambiano secondo il monastero e il periodo. Li verifichiamo noi e te li comunichiamo dopo la tua richiesta."},
+     "en": {"nome": "Monastery", "nota": "Religious guesthouse",
+            "nota_lunga": "Prices and availability depend on the monastery and the dates. We check them for you and let you know after your request."}}
   ],
   "extra": [
     {"id": "cucina", "icona": "ti-tools-kitchen-2", "prezzo": 220,
