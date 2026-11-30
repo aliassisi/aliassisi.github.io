@@ -235,6 +235,24 @@ def prossimo_inizio(pagina, dati, date, oggi, lang):
            "letter-spacing:.16em;font-weight:300;color:var(--e-global-color-f809fb7)}"
            ".elementor-element-38f8ffd .ali-ni-poi{max-width:none!important;margin-left:0!important}"
            "@media(max-width:1365px){.elementor-element-38f8ffd .ali-ni-label{font-size:13px;letter-spacing:.12em}}"
+           # desktop: the button goes under the sentence (one block), the two columns sit in the middle
+           # of the bar with no empty space between them; the bar keeps its colour edge to edge
+           "@media(min-width:1025px){"
+           ".elementor-element-2c917f6{background:var(--e-global-color-faf2f7e)}"
+           ".elementor-element-2c917f6>.elementor-container{display:grid!important;grid-template-columns:auto auto;"
+           "justify-content:center;align-items:stretch}"
+           ".elementor-element-2c917f6 .elementor-element-85466ca{grid-column:1;grid-row:1/3}"
+           ".elementor-element-2c917f6 .elementor-element-15f1e8c{grid-column:2;grid-row:1;align-self:end}"
+           ".elementor-element-2c917f6 .elementor-element-fa2ccb2{grid-column:2;grid-row:2;align-self:start}"
+           ".elementor-element-2c917f6 .elementor-element-15f1e8c .ali-ni-altre{padding-bottom:6px!important}"
+           ".elementor-element-2c917f6 .elementor-element-fa2ccb2>.elementor-widget-wrap{padding-top:10px!important;justify-content:flex-start}"
+           ".elementor-element-d4e7e8d{text-align:left!important}.elementor-element-d4e7e8d>.elementor-widget-container{margin:0!important}"
+           ".elementor-element-d4e7e8d .elementor-button-wrapper{text-align:left}"
+           ".elementor-element-d4e7e8d .elementor-button{font-size:19px;padding:8px 16px}"
+           # the button starts where the sentence starts
+           ".elementor-element-2c917f6 .elementor-element-fa2ccb2>.elementor-widget-wrap{padding-left:clamp(18px,2.4vw,44px)!important}}"
+           "@media(min-width:1025px) and (max-width:1365px){"
+           ".elementor-element-2c917f6 .elementor-element-fa2ccb2>.elementor-widget-wrap{padding-left:18px!important}}"
            "</style>\n")
     js = SCRIPT_START + "\n" + css + "<script>(function(){var D=" + json.dumps([d.isoformat() for d in date]) \
         + ",M=" + json.dumps(MESI[lang], ensure_ascii=False) + ",L=" + json.dumps(lang) \
