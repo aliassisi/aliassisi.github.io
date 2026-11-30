@@ -150,10 +150,10 @@ def prossimo_inizio(pagina, dati, date, oggi, lang):
     primo, dopo = prossime[0], prossime[1:3]
     poi = f'{t["poi"]} {elenco(dopo, lang)}.' if dopo else ""
     span = lambda ruolo, testo: f'<span data-ali-ni="{ruolo}">{testo}</span>'
-    # mobile card: two lines under the date
+    # mobile card: the next dates under the date. "Other dates" is a separate path
+    # (a calendar made on request), so it goes after the button, in its own block
     riga = lambda testo, cl="": f'<span class="ali-ni-r{cl}">{testo}</span>'
-    righe = (riga(span("poi", poi))
-             + riga(t["altre_date"], " ali-ni-small ali-ni-blocco"))
+    righe = riga(span("poi", poi))
     # desktop bar: the next dates go under the date; then the "other dates" block
     barra = f'<span class="ali-ni-altre">{t["altre_date"]}</span>'
 
@@ -165,6 +165,10 @@ def prossimo_inizio(pagina, dati, date, oggi, lang):
     pagina = sostituisci_widget(pagina, "d5f16a7", span("lungo", lungo(primo, lang)))
     pagina = testimonial(pagina, "bad613d", righe)
     pagina = pulsante(pagina, "0bcf9eb", t["pulsante"], t["url"])
+    pagina = re.sub(r'<div class="ali-ni-altre-m">.*?</div>', "", pagina, flags=re.S)
+    a = pagina.find('data-id="0bcf9eb"')
+    a = pagina.find("</div>", pagina.find('<div class="elementor-button-wrapper">', a)) + len("</div>")
+    pagina = pagina[:a] + f'<div class="ali-ni-altre-m">{t["altre_date"]}</div>' + pagina[a:]
     # desktop bar
     pagina = sostituisci_widget(pagina, "b259213",
                                 '<span style="font-size:.58em">' + titolo + "</span>")
@@ -235,24 +239,31 @@ def prossimo_inizio(pagina, dati, date, oggi, lang):
            "letter-spacing:.16em;font-weight:300;color:var(--e-global-color-f809fb7)}"
            ".elementor-element-38f8ffd .ali-ni-poi{max-width:none!important;margin-left:0!important}"
            "@media(max-width:1365px){.elementor-element-38f8ffd .ali-ni-label{font-size:13px;letter-spacing:.12em}}"
-           # desktop: the button goes under the sentence (one block), the two columns sit in the middle
-           # of the bar with no empty space between them; the bar keeps its colour edge to edge
+           # desktop, two rows. Row 1 is the fixed path: next start (label, date, next dates) and
+           # "Calendario e costi" on the same line. Row 2, under a thin line, is the path on request:
+           # "Per altre date...". The content is as wide as the boxes below, centred in the blue bar.
            "@media(min-width:1025px){"
            ".elementor-element-2c917f6{background:var(--e-global-color-faf2f7e)}"
-           ".elementor-element-2c917f6>.elementor-container{display:grid!important;grid-template-columns:auto auto;"
-           "justify-content:center;align-items:stretch}"
-           ".elementor-element-2c917f6 .elementor-element-85466ca{grid-column:1;grid-row:1/3}"
-           ".elementor-element-2c917f6 .elementor-element-15f1e8c{grid-column:2;grid-row:1;align-self:end}"
-           ".elementor-element-2c917f6 .elementor-element-fa2ccb2{grid-column:2;grid-row:2;align-self:start}"
-           ".elementor-element-2c917f6 .elementor-element-15f1e8c .ali-ni-altre{padding-bottom:6px!important}"
-           ".elementor-element-2c917f6 .elementor-element-fa2ccb2>.elementor-widget-wrap{padding-top:10px!important;justify-content:flex-start}"
-           ".elementor-element-d4e7e8d{text-align:left!important}.elementor-element-d4e7e8d>.elementor-widget-container{margin:0!important}"
-           ".elementor-element-d4e7e8d .elementor-button-wrapper{text-align:left}"
-           ".elementor-element-d4e7e8d .elementor-button{font-size:19px;padding:8px 16px}"
-           # the button starts where the sentence starts
-           ".elementor-element-2c917f6 .elementor-element-fa2ccb2>.elementor-widget-wrap{padding-left:clamp(18px,2.4vw,44px)!important}}"
+           ".elementor-element-2c917f6>.elementor-container{display:grid!important;grid-template-columns:1fr auto;"
+           "max-width:1240px;margin:0 auto;align-items:center}"
+           ".elementor-element-2c917f6 .elementor-element-85466ca{grid-column:1;grid-row:1}"
+           ".elementor-element-2c917f6 .elementor-element-85466ca>.elementor-element-populated{border:0!important}"
+           ".elementor-element-2c917f6 .elementor-element-fa2ccb2{grid-column:2;grid-row:1}"
+           ".elementor-element-2c917f6 .elementor-element-15f1e8c{grid-column:1/3;grid-row:2}"
+           ".elementor-element-2c917f6 .elementor-element-15f1e8c>.elementor-widget-wrap{margin:0 clamp(18px,2.4vw,44px)!important;"
+           "border-top:1px solid rgba(255,255,255,.35)}"
+           ".elementor-element-2c917f6 .elementor-element-15f1e8c .ali-ni-altre{padding:16px 0 20px!important;font-size:20px}"
+           ".elementor-element-2c917f6 .elementor-element-fa2ccb2>.elementor-widget-wrap{justify-content:flex-end}"
+           ".elementor-element-d4e7e8d>.elementor-widget-container{margin:0!important}"
+           ".elementor-element-d4e7e8d .elementor-button{font-size:20px;padding:10px 18px}}"
            "@media(min-width:1025px) and (max-width:1365px){"
-           ".elementor-element-2c917f6 .elementor-element-fa2ccb2>.elementor-widget-wrap{padding-left:18px!important}}"
+           ".elementor-element-2c917f6 .elementor-element-15f1e8c>.elementor-widget-wrap{margin:0 18px!important}"
+           ".elementor-element-2c917f6 .elementor-element-fa2ccb2>.elementor-widget-wrap{padding-right:18px!important}"
+           ".elementor-element-2c917f6 .elementor-element-15f1e8c .ali-ni-altre{padding:12px 0 16px!important;font-size:18px}}"
+           # mobile card: "other dates" after the button, in its own block under a line
+           ".ali-ni-altre-m{margin:22px 0 0;padding:18px 0 0;border-top:1px solid #f0eae5;text-align:center;"
+           "color:#fff;font-size:15px;line-height:1.45}"
+           ".ali-ni-altre-m a{color:#fec15f!important;text-decoration:underline!important;text-underline-offset:.18em}"
            "</style>\n")
     js = SCRIPT_START + "\n" + css + "<script>(function(){var D=" + json.dumps([d.isoformat() for d in date]) \
         + ",M=" + json.dumps(MESI[lang], ensure_ascii=False) + ",L=" + json.dumps(lang) \
