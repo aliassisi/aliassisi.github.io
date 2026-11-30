@@ -116,7 +116,7 @@ def dati(ali, cfg, lingua):
 def blocco(d, css, js):
     j = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return (f"{INIZIO}\n"
-            '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/tabler-icons.min.css">\n'
+            '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">\n'
             f'<link rel="stylesheet" href="{css}">\n'
             '<div id="cfg-wrap"></div>\n'
             f'<script id="cfg-dati" type="application/json">{j}</script>\n'
