@@ -251,7 +251,12 @@ def prossimo_inizio(pagina, dati, date, oggi, lang):
            ".elementor-element-2c917f6 .elementor-element-fa2ccb2{grid-column:2;grid-row:1}"
            ".elementor-element-2c917f6 .elementor-element-15f1e8c{grid-column:1/3;grid-row:2}"
            ".elementor-element-2c917f6 .elementor-element-15f1e8c>.elementor-widget-wrap{margin:0 clamp(18px,2.4vw,44px)!important;"
-           "border-top:1px solid rgba(255,255,255,.35)}"
+           "}"
+           # the line between the rows runs across the whole bar, the text stays in the 1240px column
+           ".elementor-element-2c917f6{overflow:hidden}"
+           ".elementor-element-2c917f6 .elementor-element-15f1e8c{position:relative}"
+           ".elementor-element-2c917f6 .elementor-element-15f1e8c::before{content:\"\";position:absolute;top:0;left:50%;"
+           "width:100vw;margin-left:-50vw;border-top:1px solid rgba(255,255,255,.35);z-index:2}"
            ".elementor-element-2c917f6 .elementor-element-15f1e8c .ali-ni-altre{padding:16px 0 20px!important;font-size:20px}"
            ".elementor-element-2c917f6 .elementor-element-fa2ccb2>.elementor-widget-wrap{justify-content:flex-end}"
            ".elementor-element-d4e7e8d>.elementor-widget-container{margin:0!important}"
