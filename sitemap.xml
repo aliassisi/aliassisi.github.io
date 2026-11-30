@@ -126,11 +126,6 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://aliassisi.it/product/italiancookingfood/"/>
   </url>
   <url>
-    <loc>https://aliassisi.it/en/product/nun-italianrelax/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aliassisi.it/en/product/nun-italianrelax/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://aliassisi.it/product/nun-italianrelax/"/>
-  </url>
-  <url>
     <loc>https://aliassisi.it/en/product/online-italian/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://aliassisi.it/en/product/online-italian/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://aliassisi.it/product/online-italian/"/>
@@ -295,11 +290,6 @@
     <loc>https://aliassisi.it/product/italiancookingfood/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://aliassisi.it/en/product/italiancookingfood/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://aliassisi.it/product/italiancookingfood/"/>
-  </url>
-  <url>
-    <loc>https://aliassisi.it/product/nun-italianrelax/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aliassisi.it/en/product/nun-italianrelax/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://aliassisi.it/product/nun-italianrelax/"/>
   </url>
   <url>
     <loc>https://aliassisi.it/product/online-italian/</loc>
