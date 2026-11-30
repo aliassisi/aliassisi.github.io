@@ -91,6 +91,10 @@
 #cfg-wrap .cfg-cta{margin-top:1.2rem;width:100%;padding:.9rem;background:var(--ali-accent);color:#fff;border:none;border-radius:9px;font-size:16px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s;letter-spacing:.01em;font-family:inherit;text-transform:none;line-height:1.4}
 #cfg-wrap .cfg-cta:hover,#cfg-wrap .cfg-cta:focus{background:var(--ali-accent-dark);color:#fff}
 .accom-note{font-size:12px;color:#999;margin-top:6px}
+/* Other start dates: under the date menu, more visible than a note */
+.cfg-altre-date{display:inline-flex;align-items:center;gap:8px;margin:10px 0 4px;padding:8px 14px;background:var(--ali-tint);border-radius:8px;font-size:14px;line-height:1.4;color:var(--ali-accent)}
+.cfg-altre-date .ti{font-size:18px;flex-shrink:0}
+#cfg-wrap .cfg-altre-date a{color:var(--ali-accent);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 #cfg-wrap [hidden]{display:none!important}
 .cfg-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #cfg-wrap input[type=file]{font-size:14px}

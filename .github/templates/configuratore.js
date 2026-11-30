@@ -17,7 +17,7 @@ var T=IT?{
   n_lezioni:'Numero di lezioni',lezione:'lezione',lezioni:'lezioni',a_lezione:'a lezione',da:'da',
   a_studente:'{p} a studente',prezzo_gruppo:'Il prezzo è per tutto il gruppo.',
   inizio:'Data di inizio',inizio_prev:'Date d’inizio per tutti i livelli',scegli:'— Scegli —',
-  altre_date:'Per altre date <a href="https://wa.me/393515537976" target="_blank" rel="noopener">scrivici</a>.',
+  altre_date:'Per altre date, sempre di lunedì, per favore, <a href="https://wa.me/393515537976" target="_blank" rel="noopener">scrivici</a>.',
   data_pref:'Data di inizio preferita',
   orari:'Gli orari delle lezioni si concordano dopo la conferma dell’iscrizione.',
   disponibili_dal:'Lezioni dal {a} al {b}.',
@@ -84,7 +84,7 @@ var T=IT?{
   n_lezioni:'Number of lessons',lezione:'lesson',lezioni:'lessons',a_lezione:'per lesson',da:'from',
   a_studente:'{p} per student',prezzo_gruppo:'The price is for the whole group.',
   inizio:'Start date',inizio_prev:'Start dates for all levels',scegli:'— Select —',
-  altre_date:'For other dates, <a href="https://wa.me/393515537976" target="_blank" rel="noopener">write to us</a>.',
+  altre_date:'For other dates, always on a Monday, please <a href="https://wa.me/393515537976" target="_blank" rel="noopener">write to us</a>.',
   data_pref:'Preferred start date',
   orari:'We agree the lesson times after confirming your enrolment.',
   disponibili_dal:'Lessons from {a} to {b}.',
@@ -214,7 +214,7 @@ wrap.innerHTML=
     '<div class="date-row" id="cfg-data-sett">'+
       '<div class="date-field"><label for="cfg-startsel">'+T.inizio_prev+'</label><select id="cfg-startsel"><option value="">'+T.scegli+'</option>'+opzioniDate+'</select></div>'+
     '</div>'+
-    '<p id="cfg-data-nota" class="accom-note">'+T.altre_date+'</p>'+
+    '<p id="cfg-data-nota" class="cfg-altre-date"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i><span>'+T.altre_date+'</span></p>'+
     '<div class="date-row" id="cfg-data-lez"><div class="date-field"><label for="cfg-dpref">'+T.data_pref+'</label><input type="date" id="cfg-dpref"></div></div>'+
     '<p id="cfg-data-pac" class="cfg-fixed"></p>'+
     '<div id="cfg-range" class="tier-hint"></div>')+
