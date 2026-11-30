@@ -101,7 +101,7 @@ def dati(ali, cfg, lingua):
         "date_inizio": sorted(ali["date_inizio"]),
         "chiusure": [{"dal": c["dal"], "al": c["al"], "nome": c[lingua]} for c in ali["chiusure"]],
         "alloggi": [{
-            "id": a["id"], "icona": a["icona"], "prezzi": a.get("prezzi"), "su_richiesta": a.get("su_richiesta", False), **a[lingua],
+            "id": a["id"], "icona": a["icona"], "prezzi": a.get("prezzi"), "senza_prezzo": a.get("senza_prezzo", False), **a[lingua],
             "camere": [{"id": r["id"], "prezzi": r["prezzi"], **r[lingua]} for r in a.get("camere", [])],
         } for a in cfg["alloggi"]],
         "extra": [{"id": e["id"], "icona": e["icona"], "prezzo": e["prezzo"], "nome": e[lingua],
