@@ -474,7 +474,8 @@ function renderAlloggi(){
     });
     sub.appendChild(box2);
   }
-  if(a.id!=='nessuno')nota.textContent=fmt(T.stima_nota,{n:settimane(w)})+(a.id==='indipendente'?' '+T.indip_nota:'')+' '+T.alloggio_giorno_prima;
+  if(a.senza_prezzo)nota.textContent=a.nota_lunga;
+  else if(a.id!=='nessuno')nota.textContent=fmt(T.stima_nota,{n:settimane(w)})+(a.id==='indipendente'?' '+T.indip_nota:'')+' '+T.alloggio_giorno_prima;
 }
 
 /* ---------- EXTRA ---------- */
@@ -529,6 +530,8 @@ function voci(){
   if(inSede(c)){
     var a=alloggio();
     if(a.id==='nessuno')v.push([T.nessun_alloggio,'',null]);
+    /* Senza prezzo (il monastero): nessun importo, non entra nel totale. */
+    else if(a.senza_prezzo)v.push([a.nome,settimane(w),null]);
     else v.push([a.nome+(a.camere.length?' · '+camera().nome:''),settimane(w)+', '+T.stima,prezzoAlloggioScelto(w)]);
     S.extra.forEach(function(id){var e=extra(id);v.push([e.nome,e.nota,e.prezzo]);});
   }
