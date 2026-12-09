@@ -604,7 +604,7 @@
     "pagine": ["product/online-italian"],
     "hero": "Studia con un insegnante qualificato e sviluppa le competenze linguistiche attraverso un percorso didattico mirato, flessibile e interattivo.",
     "formule": [
-      {"nome": "Individuali", "nota": "1 studente", "prezzi": {"1": 40, "10": 370, "20": 700}},
+      {"nome": "Individuali", "nota": "1 studente", "prezzi": {"1": 50, "10": 400}},
       {"nome": "Duo", "nota": "2 studenti", "studenti": 2, "prezzi": {"1": 55, "10": 500}},
       {"nome": "Tre-a-uno", "nota": "3 studenti", "studenti": 3, "prezzi": {"1": 66, "10": 600}}
     ],
