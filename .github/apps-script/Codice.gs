@@ -154,6 +154,8 @@ function scriviRiga(id, x, link) {
     f_indirizzo: f.indirizzo, f_cap: f.cap, f_citta: f.citta, f_paese: f.paese,
     f_cf: f.codice_fiscale, f_piva: f.piva, f_sdi: f.sdi, f_email: f.email,
     note: x.note, lingua: x.lingua,
+    // Genere dal modulo del sito (facoltativo): nella colonna M/F per l'alloggio.
+    sesso: x.genere === 'donna' ? 'F' : (x.genere === 'uomo' ? 'M' : ''),
     voci: Array.isArray(x.voci) ? JSON.stringify(x.voci.slice(0, 30)).slice(0, 3000) : ''
   };
   // Un testo che comincia con = + - @ diventerebbe una formula: testo() (Gestionale.gs) lo scrive come testo.
@@ -237,7 +239,8 @@ function mandaEmail(id, x, link) {
     var f = x.fattura || {};
     var staff = ['Nuova iscrizione ' + id, '', 'Foglio: ' + SpreadsheetApp.getActive().getUrl(), '',
       x.nome + ' ' + x.cognome + ' · ' + x.email + (x.telefono ? ' · ' + x.telefono : ''),
-      'Livello: ' + (x.livello || '') + ' · Visto: ' + (x.visto || '') + ' · Pagamento: ' + x.pagamento];
+      'Livello: ' + (x.livello || '') + ' · Visto: ' + (x.visto || '') + ' · Pagamento: ' + x.pagamento +
+        (x.genere ? ' · Genere: ' + (x.genere === 'donna' ? 'Donna' : (x.genere === 'uomo' ? 'Uomo' : 'non indicato')) : '')];
     if (link) staff.push('Passaporto: ' + link);
     staff.push('Fattura a: ' + (f.intestatario === 'ente' ? f.ente : x.nome + ' ' + x.cognome) + ', ' +
       [f.indirizzo, f.cap, f.citta, f.paese].filter(String).join(', '));

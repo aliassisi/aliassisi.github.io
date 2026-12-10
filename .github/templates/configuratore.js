@@ -41,7 +41,8 @@ var T=IT?{
   continua:'Continua con l’iscrizione',contatta:'Contattaci per informazioni',
   oggetto_info:'Richiesta di informazioni',info_intro:'Vorrei informazioni su questa configurazione:',info_domanda:'La mia domanda:',
   dati:'I tuoi dati',nome:'Nome',cognome:'Cognome',email:'Email',telefono:'Telefono o WhatsApp',
-  nascita:'Data di nascita',nazionalita:'Cittadinanza',livello:'Il tuo italiano',
+  nascita:'Data di nascita',nazionalita:'Cittadinanza',
+  genere:'Genere',donna:'Donna',uomo:'Uomo',non_indicato:'Preferisco non indicarlo',livello:'Il tuo italiano',
   principiante:'Sono principiante',studiato:'Ho già studiato italiano',
   visto:'Ti serve il visto di studio?',si:'Sì',no:'No',
   visto_nota:'Per la pratica del visto ci servono cittadinanza, data e luogo di nascita, numero e scadenza del passaporto.',
@@ -108,7 +109,8 @@ var T=IT?{
   continua:'Continue to enrolment',contatta:'Contact us for information',
   oggetto_info:'Information request',info_intro:'I would like information about this configuration:',info_domanda:'My question:',
   dati:'Your details',nome:'First name',cognome:'Last name',email:'Email',telefono:'Phone or WhatsApp',
-  nascita:'Date of birth',nazionalita:'Citizenship',livello:'Your Italian',
+  nascita:'Date of birth',nazionalita:'Citizenship',
+  genere:'Gender',donna:'Woman',uomo:'Man',non_indicato:'Prefer not to say',livello:'Your Italian',
   principiante:'I am a beginner',studiato:'I have studied Italian before',
   visto:'Do you need a study visa?',si:'Yes',no:'No',
   visto_nota:'For the visa we need your citizenship, date and place of birth, passport number and expiry date.',
@@ -243,6 +245,8 @@ wrap.innerHTML=
       campo('cfg-luogo',T.luogo_nascita,'<input id="cfg-luogo">',true)+
       campo('cfg-naz',T.nazionalita,'<input id="cfg-naz">',true)+
     '</div>'+
+    '<div class="cfg-field" id="f-cfg-genere"><span class="cfg-flabel">'+T.genere+' <span class="cfg-opt">('+T.facoltativo+')</span></span>'+
+      ['donna','uomo','non_indicato'].map(function(g){return '<label class="cfg-radio"><input type="radio" name="cfg-genere" value="'+g+'"> '+T[g]+'</label>';}).join('')+'</div>'+
     '<div class="cfg-field" id="f-cfg-livello"><span class="cfg-flabel">'+T.livello+' *</span>'+
       '<label class="cfg-radio"><input type="radio" name="cfg-livello" value="'+esc(T.principiante)+'"> '+T.principiante+'</label>'+
       '<label class="cfg-radio"><input type="radio" name="cfg-livello" value="'+esc(T.studiato)+'"> '+T.studiato+'</label>'+
@@ -617,7 +621,7 @@ function iscrizione(){
     voci:voci(),totale:totale(),
     nome:valore('cfg-nome'),cognome:valore('cfg-cognome'),email:valore('cfg-email'),
     telefono:valore('cfg-tel'),nascita:valore('cfg-nascita'),nazionalita:valore('cfg-naz'),
-    luogo_nascita:valore('cfg-luogo'),passaporto:serveVisto()?valore('cfg-pass'):'',
+    luogo_nascita:valore('cfg-luogo'),genere:scelta('cfg-genere')||'',passaporto:serveVisto()?valore('cfg-pass'):'',
     scadenza_passaporto:serveVisto()?valore('cfg-scad'):'',
     livello:scelta('cfg-livello'),principiante:scelta('cfg-livello')===T.principiante,visto:scelta('cfg-visto'),pagamento:scelta('cfg-pag'),
     fattura:fattura(),sito:valore('cfg-sito'),
@@ -656,6 +660,7 @@ function testoEmail(x){
   function l(k,v){if(v)r.push(k+': '+v);}
   l(T.nome,x.nome+' '+x.cognome);l(T.email,x.email);l(T.telefono,x.telefono);
   l(T.nascita,x.nascita?fromIso(x.nascita).toLocaleDateString(LOC,{day:'numeric',month:'long',year:'numeric'}):'');l(T.nazionalita,x.nazionalita);
+  l(T.genere,x.genere?T[x.genere]:'');
   l(T.livello,x.livello);l(T.visto,x.visto);l(T.luogo_nascita,x.luogo_nascita);l(T.passaporto,x.passaporto);
   l(T.scadenza,x.scadenza_passaporto?fromIso(x.scadenza_passaporto).toLocaleDateString(LOC,{day:'numeric',month:'long',year:'numeric'}):'');l(T.pagamento,x.pagamento);
   var f=x.fattura;
