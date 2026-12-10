@@ -8,7 +8,7 @@ var IT=D.lingua==='it',LOC=IT?'it-IT':'en-GB';
 var T=IT?{
   titolo:'Calcola date e costi / Iscriviti',
   sottotitolo:'Scegli date, durata e alloggio: vedi subito il costo totale e poi invia l’iscrizione.',
-  titolo_info:'Calcola date e costi',sottotitolo_info:'Scegli corso, date, durata e alloggio: vedi subito il costo totale. Per domande, scrivici.',
+  sottotitolo_tutti:'Scegli corso, date, durata e alloggio: vedi subito il costo totale e poi invia l’iscrizione.',
   corso:'Corso',tutti:'Vedi tutti i corsi',
   gruppi:{18:'Standard',22:'Intensivi',26:'Superintensivi',lezioni:'Lezioni private e online',pacchetto:'Pacchetti'},
   a_sett_gruppo:'{n} lezioni a settimana',
@@ -75,7 +75,7 @@ var T=IT?{
 }:{
   titolo:'Dates, costs and enrolment',
   sottotitolo:'Choose dates, length and accommodation: see the total cost at once, then send your enrolment.',
-  titolo_info:'Dates and costs',sottotitolo_info:'Choose course, dates, length and accommodation: see the total cost at once. For questions, write to us.',
+  sottotitolo_tutti:'Choose course, dates, length and accommodation: see the total cost at once, then send your enrolment.',
   corso:'Course',tutti:'See all courses',
   gruppi:{18:'Standard',22:'Intensive',26:'Super intensive',lezioni:'Private and online lessons',pacchetto:'Packages'},
   a_sett_gruppo:'{n} lessons a week',
@@ -182,8 +182,6 @@ var Q=new URLSearchParams(location.search);
 function trova(id){return D.corsi.filter(function(c){return c.id===id;})[0];}
 function passato(c){return c.tipo==='pacchetto'&&fromIso(c.al)<OGGI;}
 var BLOCCATO=!!trova(Q.get('corso'));
-/* Ci si iscrive solo arrivando da una pagina corso; dal menu si chiedono informazioni. */
-var DA_CORSO=BLOCCATO;
 var S={
   corso:BLOCCATO?Q.get('corso'):'standard',
   tema:+Q.get('tema')||0, formula:+Q.get('formula')||0,
@@ -202,7 +200,7 @@ var opzioniDate=D.date_inizio.filter(function(d){return fromIso(d)>=OGGI;}).map(
 function chiuso(d){var s=iso(d);return D.chiusure.some(function(c){return s>=c.dal&&s<=c.al;});}
 var wrap=$('cfg-wrap');
 wrap.innerHTML=
-  '<h3>'+(DA_CORSO?T.titolo:T.titolo_info)+'</h3><p class="cfg-subtitle">'+(DA_CORSO?T.sottotitolo:T.sottotitolo_info)+'</p>'+
+  '<h3>'+T.titolo+'</h3><p class="cfg-subtitle">'+(BLOCCATO?T.sottotitolo:T.sottotitolo_tutti)+'</p>'+
   '<div id="cfg-config">'+
   sezione('s-corso',T.corso,'<div id="cfg-courses"></div>'+
     (BLOCCATO?'<a href="#" id="cfg-tutti" class="price-table-toggle"><i class="ti ti-list" style="font-size:14px"></i> '+T.tutti+'</a>':'')+
@@ -231,7 +229,7 @@ wrap.innerHTML=
     '<div class="cfg-total-row"><div class="cfg-total-label">'+T.totale+'</div><div id="cfg-total" class="cfg-total-val">0 €</div></div>'+
     '<p class="cfg-note">'+T.nota_prezzi+'</p>'+
     '<p id="cfg-passato" class="cfg-err"></p>'+
-    '<div class="cfg-ctas">'+(DA_CORSO?'<button type="button" class="cfg-cta" id="cfg-cta"><i class="ti ti-arrow-down"></i> '+T.continua+'</button>':'')+
+    '<div class="cfg-ctas"><button type="button" class="cfg-cta" id="cfg-cta"><i class="ti ti-arrow-down"></i> '+T.continua+'</button>'+
     '<button type="button" class="cfg-cta cfg-cta-sec" id="cfg-info"><i class="ti ti-mail"></i> '+T.contatta+'</button></div></div>'+
   '</div>'+
   '<form id="cfg-form" class="cfg-form" novalidate hidden>'+
@@ -549,7 +547,7 @@ function renderRiepilogo(){
   $('cfg-total').textContent=eur(totale());
   var chiuso=passato(c);
   $('cfg-passato').innerHTML=chiuso?fmt(T.pacchetto_passato,{e:'<a href="mailto:'+D.email+'">'+D.email+'</a>'}):'';
-  if(DA_CORSO){$('cfg-cta').disabled=chiuso;if(chiuso)$('cfg-form').hidden=true;}
+  $('cfg-cta').disabled=chiuso;if(chiuso)$('cfg-form').hidden=true;
 }
 
 /* ---------- AGGIORNAMENTO ---------- */
@@ -594,7 +592,7 @@ $('cfg-nlez').addEventListener('input',function(){S.lezioni=+this.value;aggiorna
 $('cfg-salloggio').addEventListener('input',function(){S.settAlloggio=+this.value;aggiorna();});
 
 /* ---------- ISCRIZIONE ---------- */
-if(DA_CORSO)$('cfg-cta').addEventListener('click',function(){
+$('cfg-cta').addEventListener('click',function(){
   $('cfg-form').hidden=false;
   $('cfg-form').scrollIntoView({behavior:'smooth',block:'start'});
   setTimeout(function(){$('cfg-nome').focus({preventScroll:true});},400);
