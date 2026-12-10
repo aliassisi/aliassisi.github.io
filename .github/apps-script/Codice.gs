@@ -71,16 +71,18 @@ function doPost(e) {
     // Il campo "sito" è invisibile alle persone: se è pieno, l'ha compilato un programma.
     if (x.sito) return risposta({ok: true, id: ''});
     controlla(x);
-    var id, link = '';
+    var id, link = '', v;
     var lock = LockService.getScriptLock();
     lock.waitLock(20000);
     try {
       id = nuovoNumero('iscrizioni', 'ALI');
       if (x.file_passaporto) link = salvaPassaporto(id, x);
-      scriviRiga(id, x, link);
+      v = scriviRiga(id, x, link);
     } finally {
       lock.releaseLock();
     }
+    // La copia nel foglio dello staff non deve mai fermare un'iscrizione.
+    try { if (props().getProperty('copia_staff') === 'si') copiaNelFoglioStaff_(v); } catch (err) { console.error('Copia nel foglio dello staff non riuscita', err); }
     mandaEmail(id, x, link);
     return risposta({ok: true, id: id});
   } catch (err) {
@@ -166,6 +168,7 @@ function scriviRiga(id, x, link) {
   righeBastanti(foglio, r);
   foglio.getRange(r, 1, 1, riga.length).setValues([riga]);
   formulePagamenti(foglio, r, r);
+  return v;
 }
 
 /* Un foglio nuovo ha 26 colonne e 1000 righe: se non bastano si aggiungono. */
@@ -260,6 +263,9 @@ function onOpen() {
     .addItem('Crea il diploma della riga selezionata', 'creaDiploma')
     .addItem('Crea l’attestato della riga selezionata', 'creaAttestato')
     .addSeparator()
+    .addItem('Foglio dello staff: collega e prova con l’ultima iscrizione', 'provaFoglioStaff')
+    .addItem('Foglio dello staff: accendi o spegni la copia automatica', 'copiaStaffAccesaSpenta')
+    .addSeparator()
     .addItem('Prepara il foglio (solo la prima volta)', 'configura')
     .addToUi();
 }
@@ -271,6 +277,77 @@ function apriGestionale() {
   if (!url) { ui.alert('Il link del gestionale non è ancora impostato (ISTRUZIONI.md, punto 5).'); return; }
   ui.showModelessDialog(HtmlService.createHtmlOutput('<p style="font-family:sans-serif"><a href="' +
     url.replace(/[<>"&]/g, '') + '" target="_blank">Apri il gestionale</a></p>').setWidth(260).setHeight(80), 'Gestionale ALIA');
+}
+
+/* ---------- COPIA NEL FOGLIO DELLO STAFF ---------- */
+/* Ogni iscrizione dal sito può andare anche nella scheda "Risposte modulo online" del foglio
+   delle presenze dello staff: le colonne sono i campi del modulo del sito.
+   Proprietà dello script: foglio_staff = id di quel foglio; copia_staff = 'si' per accenderla. */
+var SCHEDA_STAFF = 'Risposte modulo online';
+var COLONNE_STAFF = ['id', 'ricevuta', 'nome', 'cognome', 'email', 'telefono', 'nazionalita', 'nascita', 'luogo_nascita',
+  'livello', 'corso_nome', 'tema', 'formula', 'inizio', 'settimane', 'lezioni_totali', 'fine',
+  'alloggio', 'settimane_alloggio', 'extra', 'totale', 'pagamento',
+  'visto', 'passaporto', 'scadenza_passaporto', 'file_passaporto',
+  'f_intestatario', 'f_ente', 'f_indirizzo', 'f_cap', 'f_citta', 'f_paese', 'f_cf', 'f_piva', 'f_sdi', 'f_email',
+  'note', 'lingua'];
+
+function copiaNelFoglioStaff_(v) {
+  var idFoglio = props().getProperty('foglio_staff');
+  if (!idFoglio) throw new Error('Il foglio dello staff non è collegato');
+  var s = SpreadsheetApp.openById(idFoglio).getSheetByName(SCHEDA_STAFF);
+  if (!s) throw new Error('Nel foglio dello staff manca la scheda "' + SCHEDA_STAFF + '"');
+  if (s.getLastRow() === 0) {
+    s.appendRow(COLONNE_STAFF.map(function (k) { return COLONNE[colonna(k) - 1][1]; }));
+    s.getRange(1, 1, 1, COLONNE_STAFF.length).setFontWeight('bold');
+    s.setFrozenRows(1);
+  }
+  s.appendRow(COLONNE_STAFF.map(function (k) {
+    var x = v[k];
+    if (x === undefined || x === null) return '';
+    return typeof x === 'string' ? testo(x, 3000) : x;
+  }));
+  var r = s.getLastRow();
+  ['nascita', 'inizio', 'fine', 'scadenza_passaporto'].forEach(function (k) {
+    s.getRange(r, COLONNE_STAFF.indexOf(k) + 1).setNumberFormat('dd/mm/yyyy');
+  });
+  s.getRange(r, 2).setNumberFormat('dd/mm/yyyy hh:mm');
+  s.getRange(r, COLONNE_STAFF.indexOf('totale') + 1).setNumberFormat('#,##0.00 €');
+  return r;
+}
+
+/* Dal menu: chiede il link del foglio dello staff (la prima volta), poi copia lì l'ultima
+   iscrizione del foglio Iscrizioni. Nessuna email, e il foglio Iscrizioni non cambia. */
+function provaFoglioStaff() {
+  daMenu();
+  var ui = SpreadsheetApp.getUi(), p = props();
+  var r = ui.prompt('Foglio dello staff', 'Incolla il link del foglio delle presenze (vuoto = quello già collegato: ' +
+    (p.getProperty('foglio_staff') ? 'sì' : 'nessuno') + ').', ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return;
+  var link = r.getResponseText().trim();
+  if (link) {
+    var m = link.match(/\/d\/([a-zA-Z0-9_-]{20,})/) || link.match(/^([a-zA-Z0-9_-]{20,})$/);
+    if (!m) { ui.alert('Questo non sembra il link di un foglio Google.'); return; }
+    p.setProperty('foglio_staff', m[1]);
+  }
+  var isc = SpreadsheetApp.getActive().getSheetByName('Iscrizioni');
+  if (!isc || isc.getLastRow() < 2) { ui.alert('Non ci sono iscrizioni da copiare.'); return; }
+  var riga = isc.getRange(isc.getLastRow(), 1, 1, COLONNE.length).getValues()[0];
+  var v = {};
+  COLONNE.forEach(function (c, i) { v[c[0]] = riga[i]; });
+  var n = copiaNelFoglioStaff_(v);
+  ui.alert('Fatto: l’iscrizione ' + v.id + ' (' + v.nome + ' ' + v.cognome + ') è nella riga ' + n +
+    ' della scheda "' + SCHEDA_STAFF + '". La copia automatica è ' + (p.getProperty('copia_staff') === 'si' ? 'accesa' : 'spenta') + '.');
+}
+
+function copiaStaffAccesaSpenta() {
+  daMenu();
+  var ui = SpreadsheetApp.getUi(), p = props();
+  if (!p.getProperty('foglio_staff')) { ui.alert('Prima collega il foglio dello staff (voce sopra).'); return; }
+  var accesa = p.getProperty('copia_staff') === 'si';
+  var r = ui.alert('Copia automatica', 'Ora è ' + (accesa ? 'ACCESA' : 'SPENTA') + '. Vuoi ' + (accesa ? 'spegnerla' : 'accenderla') + '?', ui.ButtonSet.YES_NO);
+  if (r !== ui.Button.YES) return;
+  p.setProperty('copia_staff', accesa ? 'no' : 'si');
+  ui.alert('La copia automatica ora è ' + (accesa ? 'spenta' : 'accesa') + '.');
 }
 
 /* ---------- PRIMA CONFIGURAZIONE ---------- */
