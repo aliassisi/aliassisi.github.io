@@ -8,7 +8,7 @@ var IT=D.lingua==='it',LOC=IT?'it-IT':'en-GB';
 var T=IT?{
   titolo:'Calcola date e costi / Iscriviti',
   sottotitolo:'Scegli date, durata e alloggio: vedi subito il costo totale e poi invia l’iscrizione.',
-  titolo_info:'Calcola date e costi',sottotitolo_info:'Scegli corso, date, durata e alloggio: vedi subito il costo totale. Per domande, scrivici.',
+  sottotitolo_tutti:'Scegli corso, date, durata e alloggio: vedi subito il costo totale e poi invia l’iscrizione.',
   corso:'Corso',tutti:'Vedi tutti i corsi',
   gruppi:{18:'Standard',22:'Intensivi',26:'Superintensivi',lezioni:'Lezioni private e online',pacchetto:'Pacchetti'},
   a_sett_gruppo:'{n} lezioni a settimana',
@@ -17,7 +17,7 @@ var T=IT?{
   n_lezioni:'Numero di lezioni',lezione:'lezione',lezioni:'lezioni',a_lezione:'a lezione',da:'da',
   a_studente:'{p} a studente',prezzo_gruppo:'Il prezzo è per tutto il gruppo.',
   inizio:'Data di inizio',inizio_prev:'Date d’inizio per tutti i livelli',scegli:'— Scegli —',
-  altre_date:'Per altre date, sempre di lunedì, per favore, <a href="https://wa.me/393515537976" target="_blank" rel="noopener">scrivici</a>.',
+  altre_date:'Per altre date, sempre di lunedì, per favore, <a href="mailto:info@aliassisi.it">scrivici</a>.',
   data_pref:'Data di inizio preferita',
   orari:'Gli orari delle lezioni si concordano dopo la conferma dell’iscrizione.',
   disponibili_dal:'Lezioni dal {a} al {b}.',
@@ -75,7 +75,7 @@ var T=IT?{
 }:{
   titolo:'Dates, costs and enrolment',
   sottotitolo:'Choose dates, length and accommodation: see the total cost at once, then send your enrolment.',
-  titolo_info:'Dates and costs',sottotitolo_info:'Choose course, dates, length and accommodation: see the total cost at once. For questions, write to us.',
+  sottotitolo_tutti:'Choose course, dates, length and accommodation: see the total cost at once, then send your enrolment.',
   corso:'Course',tutti:'See all courses',
   gruppi:{18:'Standard',22:'Intensive',26:'Super intensive',lezioni:'Private and online lessons',pacchetto:'Packages'},
   a_sett_gruppo:'{n} lessons a week',
@@ -84,7 +84,7 @@ var T=IT?{
   n_lezioni:'Number of lessons',lezione:'lesson',lezioni:'lessons',a_lezione:'per lesson',da:'from',
   a_studente:'{p} per student',prezzo_gruppo:'The price is for the whole group.',
   inizio:'Start date',inizio_prev:'Start dates for all levels',scegli:'— Select —',
-  altre_date:'For other dates, always on a Monday, please <a href="https://wa.me/393515537976" target="_blank" rel="noopener">write to us</a>.',
+  altre_date:'For other dates, always on a Monday, please <a href="mailto:info@aliassisi.it">write to us</a>.',
   data_pref:'Preferred start date',
   orari:'We agree the lesson times after confirming your enrolment.',
   disponibili_dal:'Lessons from {a} to {b}.',
@@ -182,8 +182,6 @@ var Q=new URLSearchParams(location.search);
 function trova(id){return D.corsi.filter(function(c){return c.id===id;})[0];}
 function passato(c){return c.tipo==='pacchetto'&&fromIso(c.al)<OGGI;}
 var BLOCCATO=!!trova(Q.get('corso'));
-/* Ci si iscrive solo arrivando da una pagina corso; dal menu si chiedono informazioni. */
-var DA_CORSO=BLOCCATO;
 var S={
   corso:BLOCCATO?Q.get('corso'):'standard',
   tema:+Q.get('tema')||0, formula:+Q.get('formula')||0,
@@ -202,7 +200,7 @@ var opzioniDate=D.date_inizio.filter(function(d){return fromIso(d)>=OGGI;}).map(
 function chiuso(d){var s=iso(d);return D.chiusure.some(function(c){return s>=c.dal&&s<=c.al;});}
 var wrap=$('cfg-wrap');
 wrap.innerHTML=
-  '<h3>'+(DA_CORSO?T.titolo:T.titolo_info)+'</h3><p class="cfg-subtitle">'+(DA_CORSO?T.sottotitolo:T.sottotitolo_info)+'</p>'+
+  '<h3>'+T.titolo+'</h3><p class="cfg-subtitle">'+(BLOCCATO?T.sottotitolo:T.sottotitolo_tutti)+'</p>'+
   '<div id="cfg-config">'+
   sezione('s-corso',T.corso,'<div id="cfg-courses"></div>'+
     (BLOCCATO?'<a href="#" id="cfg-tutti" class="price-table-toggle"><i class="ti ti-list" style="font-size:14px"></i> '+T.tutti+'</a>':'')+
@@ -214,7 +212,7 @@ wrap.innerHTML=
     '<div class="date-row" id="cfg-data-sett">'+
       '<div class="date-field"><label for="cfg-startsel">'+T.inizio_prev+'</label><select id="cfg-startsel"><option value="">'+T.scegli+'</option>'+opzioniDate+'</select></div>'+
     '</div>'+
-    '<p id="cfg-data-nota" class="cfg-altre-date"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i><span>'+T.altre_date+'</span></p>'+
+    '<p id="cfg-data-nota" class="cfg-altre-date"><i class="ti ti-mail" aria-hidden="true"></i><span>'+T.altre_date+'</span></p>'+
     '<div class="date-row" id="cfg-data-lez"><div class="date-field"><label for="cfg-dpref">'+T.data_pref+'</label><input type="date" id="cfg-dpref"></div></div>'+
     '<p id="cfg-data-pac" class="cfg-fixed"></p>'+
     '<div id="cfg-range" class="tier-hint"></div>')+
@@ -231,7 +229,7 @@ wrap.innerHTML=
     '<div class="cfg-total-row"><div class="cfg-total-label">'+T.totale+'</div><div id="cfg-total" class="cfg-total-val">0 €</div></div>'+
     '<p class="cfg-note">'+T.nota_prezzi+'</p>'+
     '<p id="cfg-passato" class="cfg-err"></p>'+
-    '<div class="cfg-ctas">'+(DA_CORSO?'<button type="button" class="cfg-cta" id="cfg-cta"><i class="ti ti-arrow-down"></i> '+T.continua+'</button>':'')+
+    '<div class="cfg-ctas"><button type="button" class="cfg-cta" id="cfg-cta"><i class="ti ti-arrow-down"></i> '+T.continua+'</button>'+
     '<button type="button" class="cfg-cta cfg-cta-sec" id="cfg-info"><i class="ti ti-mail"></i> '+T.contatta+'</button></div></div>'+
   '</div>'+
   '<form id="cfg-form" class="cfg-form" novalidate hidden>'+
@@ -242,6 +240,7 @@ wrap.innerHTML=
       campo('cfg-email',T.email+' *','<input id="cfg-email" type="email" autocomplete="email" required>')+
       campo('cfg-tel',T.telefono,'<input id="cfg-tel" type="tel" autocomplete="tel">',true)+
       campo('cfg-nascita',T.nascita,'<input id="cfg-nascita" type="date" autocomplete="bday">',true)+
+      campo('cfg-luogo',T.luogo_nascita,'<input id="cfg-luogo">',true)+
       campo('cfg-naz',T.nazionalita,'<input id="cfg-naz">',true)+
     '</div>'+
     '<div class="cfg-field" id="f-cfg-livello"><span class="cfg-flabel">'+T.livello+' *</span>'+
@@ -252,8 +251,7 @@ wrap.innerHTML=
       '<label class="cfg-radio"><input type="radio" name="cfg-visto" value="'+T.si+'"> '+T.si+'</label>'+
       '<label class="cfg-radio"><input type="radio" name="cfg-visto" value="'+T.no+'"> '+T.no+'</label>'+
       '<div id="cfg-visto-box" class="cfg-sub-opts" hidden><p class="accom-note" style="margin:0 0 10px">'+T.visto_nota+'</p>'+
-      '<div class="cfg-grid">'+campo('cfg-luogo',T.luogo_nascita+' *','<input id="cfg-luogo">')+
-      campo('cfg-pass',T.passaporto+' *','<input id="cfg-pass">')+
+      '<div class="cfg-grid">'+campo('cfg-pass',T.passaporto+' *','<input id="cfg-pass">')+
       campo('cfg-scad',T.scadenza+' *','<input id="cfg-scad" type="date">')+'</div>'+
       (D.invio?campo('cfg-pfile',T.passaporto_file+' *','<input id="cfg-pfile" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"><span class="accom-note">'+T.file_nota+'</span>'):'')+'</div></div>'+
     '<div class="cfg-field" id="f-cfg-pag"><span class="cfg-flabel">'+T.pagamento+' *</span>'+
@@ -549,7 +547,7 @@ function renderRiepilogo(){
   $('cfg-total').textContent=eur(totale());
   var chiuso=passato(c);
   $('cfg-passato').innerHTML=chiuso?fmt(T.pacchetto_passato,{e:'<a href="mailto:'+D.email+'">'+D.email+'</a>'}):'';
-  if(DA_CORSO){$('cfg-cta').disabled=chiuso;if(chiuso)$('cfg-form').hidden=true;}
+  $('cfg-cta').disabled=chiuso;if(chiuso)$('cfg-form').hidden=true;
 }
 
 /* ---------- AGGIORNAMENTO ---------- */
@@ -594,7 +592,7 @@ $('cfg-nlez').addEventListener('input',function(){S.lezioni=+this.value;aggiorna
 $('cfg-salloggio').addEventListener('input',function(){S.settAlloggio=+this.value;aggiorna();});
 
 /* ---------- ISCRIZIONE ---------- */
-if(DA_CORSO)$('cfg-cta').addEventListener('click',function(){
+$('cfg-cta').addEventListener('click',function(){
   $('cfg-form').hidden=false;
   $('cfg-form').scrollIntoView({behavior:'smooth',block:'start'});
   setTimeout(function(){$('cfg-nome').focus({preventScroll:true});},400);
@@ -619,7 +617,7 @@ function iscrizione(){
     voci:voci(),totale:totale(),
     nome:valore('cfg-nome'),cognome:valore('cfg-cognome'),email:valore('cfg-email'),
     telefono:valore('cfg-tel'),nascita:valore('cfg-nascita'),nazionalita:valore('cfg-naz'),
-    luogo_nascita:serveVisto()?valore('cfg-luogo'):'',passaporto:serveVisto()?valore('cfg-pass'):'',
+    luogo_nascita:valore('cfg-luogo'),passaporto:serveVisto()?valore('cfg-pass'):'',
     scadenza_passaporto:serveVisto()?valore('cfg-scad'):'',
     livello:scelta('cfg-livello'),principiante:scelta('cfg-livello')===T.principiante,visto:scelta('cfg-visto'),pagamento:scelta('cfg-pag'),
     fattura:fattura(),sito:valore('cfg-sito'),
@@ -633,7 +631,7 @@ function serveVisto(){return scelta('cfg-visto')===T.si;}
 function campiVisto(){
   var v=serveVisto();
   $('cfg-visto-box').hidden=!v;
-  [['cfg-nascita',T.nascita],['cfg-naz',T.nazionalita]].forEach(function(c){
+  [['cfg-nascita',T.nascita],['cfg-luogo',T.luogo_nascita],['cfg-naz',T.nazionalita]].forEach(function(c){
     document.querySelector('label[for="'+c[0]+'"]').innerHTML=c[1]+(v?' *':' <span class="cfg-opt">('+T.facoltativo+')</span>');
   });
 }
