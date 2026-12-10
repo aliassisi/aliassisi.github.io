@@ -242,6 +242,7 @@ wrap.innerHTML=
       campo('cfg-email',T.email+' *','<input id="cfg-email" type="email" autocomplete="email" required>')+
       campo('cfg-tel',T.telefono,'<input id="cfg-tel" type="tel" autocomplete="tel">',true)+
       campo('cfg-nascita',T.nascita,'<input id="cfg-nascita" type="date" autocomplete="bday">',true)+
+      campo('cfg-luogo',T.luogo_nascita,'<input id="cfg-luogo">',true)+
       campo('cfg-naz',T.nazionalita,'<input id="cfg-naz">',true)+
     '</div>'+
     '<div class="cfg-field" id="f-cfg-livello"><span class="cfg-flabel">'+T.livello+' *</span>'+
@@ -252,8 +253,7 @@ wrap.innerHTML=
       '<label class="cfg-radio"><input type="radio" name="cfg-visto" value="'+T.si+'"> '+T.si+'</label>'+
       '<label class="cfg-radio"><input type="radio" name="cfg-visto" value="'+T.no+'"> '+T.no+'</label>'+
       '<div id="cfg-visto-box" class="cfg-sub-opts" hidden><p class="accom-note" style="margin:0 0 10px">'+T.visto_nota+'</p>'+
-      '<div class="cfg-grid">'+campo('cfg-luogo',T.luogo_nascita+' *','<input id="cfg-luogo">')+
-      campo('cfg-pass',T.passaporto+' *','<input id="cfg-pass">')+
+      '<div class="cfg-grid">'+campo('cfg-pass',T.passaporto+' *','<input id="cfg-pass">')+
       campo('cfg-scad',T.scadenza+' *','<input id="cfg-scad" type="date">')+'</div>'+
       (D.invio?campo('cfg-pfile',T.passaporto_file+' *','<input id="cfg-pfile" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"><span class="accom-note">'+T.file_nota+'</span>'):'')+'</div></div>'+
     '<div class="cfg-field" id="f-cfg-pag"><span class="cfg-flabel">'+T.pagamento+' *</span>'+
@@ -619,7 +619,7 @@ function iscrizione(){
     voci:voci(),totale:totale(),
     nome:valore('cfg-nome'),cognome:valore('cfg-cognome'),email:valore('cfg-email'),
     telefono:valore('cfg-tel'),nascita:valore('cfg-nascita'),nazionalita:valore('cfg-naz'),
-    luogo_nascita:serveVisto()?valore('cfg-luogo'):'',passaporto:serveVisto()?valore('cfg-pass'):'',
+    luogo_nascita:valore('cfg-luogo'),passaporto:serveVisto()?valore('cfg-pass'):'',
     scadenza_passaporto:serveVisto()?valore('cfg-scad'):'',
     livello:scelta('cfg-livello'),principiante:scelta('cfg-livello')===T.principiante,visto:scelta('cfg-visto'),pagamento:scelta('cfg-pag'),
     fattura:fattura(),sito:valore('cfg-sito'),
@@ -633,7 +633,7 @@ function serveVisto(){return scelta('cfg-visto')===T.si;}
 function campiVisto(){
   var v=serveVisto();
   $('cfg-visto-box').hidden=!v;
-  [['cfg-nascita',T.nascita],['cfg-naz',T.nazionalita]].forEach(function(c){
+  [['cfg-nascita',T.nascita],['cfg-luogo',T.luogo_nascita],['cfg-naz',T.nazionalita]].forEach(function(c){
     document.querySelector('label[for="'+c[0]+'"]').innerHTML=c[1]+(v?' *':' <span class="cfg-opt">('+T.facoltativo+')</span>');
   });
 }
