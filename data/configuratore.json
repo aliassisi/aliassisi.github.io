@@ -10,7 +10,7 @@
      "it": {"nome": "Appartamento condiviso", "nota": "Camera singola o doppia"},
      "en": {"nome": "Shared flat", "nota": "Single or double room"},
      "camere": [
-       {"id": "singola", "prezzi": {"2": 290, "4": 530},
+       {"id": "singola", "prezzi": {"2": 290, "3": 435, "4": 530},
         "it": {"nome": "Camera singola"}, "en": {"nome": "Single room"}},
        {"id": "singola_bagno", "prezzi": {"2": 340, "4": 590},
         "it": {"nome": "Camera singola con bagno privato"}, "en": {"nome": "Single room + private bathroom"}},
