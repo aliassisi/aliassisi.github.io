@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-11-19",
+  "aggiornato": "2026-12-15",
   "eventi": [
     {
       "inizio": "2026-04-24",
@@ -11,6 +11,19 @@
       "descrizione_en": "Michelangelo Pistoletto exhibition on art, spirituality and social responsibility, for the 800th anniversary of Saint Francis.",
       "link": "https://www.visit-assisi.it/eventi/evento/franciscus-fratello-in-arte-ad-assisi-mostra-inedita-di-michelangelo-pistoletto/",
       "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Michelangelo-pistoletto-franciscus-fratello-in-arte-proroga-locandina.webp",
+      "nota_it": "Mostra",
+      "nota_en": "Exhibition"
+    },
+    {
+      "inizio": "2026-08-06",
+      "fine": "2028-01-06",
+      "ora": "",
+      "titolo": "Global House of Friendship and Hope",
+      "luogo": "Piazza Garibaldi, Santa Maria degli Angeli",
+      "descrizione_it": "Fino a gennaio 2028. Percorso multimediale sul dialogo tra le religioni, con un’installazione di Massimiliano Siccardi.",
+      "descrizione_en": "Until January 2028. Multimedia exhibition on dialogue between religions, with an installation by Massimiliano Siccardi.",
+      "link": "https://www.visit-assisi.it/eventi/evento/global-house-of-friendship-and-hope-spazio-dedicato-a-dialogo-fra-religioni/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Global-assisi-Visit-Assisi-eventi.jpg",
       "nota_it": "Mostra",
       "nota_en": "Exhibition"
     },
@@ -281,7 +294,7 @@
       "luogo": "Centro storico, Assisi",
       "descrizione_it": "Ogni sera dalle 17 a mezzanotte le facciate di chiese e monumenti si illuminano con immagini dedicate a san Francesco.",
       "descrizione_en": "Every evening from 17:00 to midnight church and monument façades light up with images about Saint Francis.",
-      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-accensione-proiezioni-luminose-in-centro-storico/",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-spettacolari-illuminazioni-con-opere-di-madonnari-dedicate-a-san-francesco/",
       "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/accensione-proiezioni-luminose-in-centro-storico.webp"
     },
     {
@@ -368,8 +381,8 @@
       "ora": "12:00",
       "titolo": "Visite guidate alla Domus e alla Casa di Properzio",
       "luogo": "Partenza dallo IAT, Piazza del Comune, Assisi",
-      "descrizione_it": "Visita alle case romane sotto la città. Date: 5, 12, 19, 26 e 30 dicembre, 2, 6 e 9 gennaio, alle 12.",
-      "descrizione_en": "Tour of the Roman houses under the town. Dates: 5, 12, 19, 26 and 30 December, 2, 6 and 9 January, at 12:00.",
+      "descrizione_it": "Visita alle case romane sotto la città. Date: 5, 12, 19 e 26 dicembre, 2, 6 e 9 gennaio alle 12; 30 dicembre alle 11.",
+      "descrizione_en": "Tour of the Roman houses under the town. Dates: 5, 12, 19 and 26 December, 2, 6 and 9 January at 12:00; 30 December at 11:00.",
       "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-visita-guidata-domus-e-casa-di-properzio-8/",
       "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/visita-guidata-Domus-e-Casa-di-Properzio.webp",
       "nota_it": "Visita guidata",
@@ -550,6 +563,19 @@
       "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/accensione-albero-a-San-Francesco.webp"
     },
     {
+      "inizio": "2026-12-08",
+      "fine": "2027-01-06",
+      "ora": "",
+      "titolo": "Natale di Francesco",
+      "luogo": "Basilica di San Francesco, Assisi",
+      "descrizione_it": "Il grande albero arrivato dal Trentino e due presepi artigianali alla Basilica di San Francesco.",
+      "descrizione_en": "The big tree from Trentino and two handmade nativity scenes at the Basilica of Saint Francis.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-natale-di-francesco/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Santa-Famiglia-Spilimbergo-Natale-di-Francesco-VIsit-Assisi.webp",
+      "nota_it": "Presepe",
+      "nota_en": "Nativity"
+    },
+    {
       "inizio": "2026-12-09",
       "fine": "2026-12-09",
       "ora": "21:15",
@@ -559,6 +585,19 @@
       "descrizione_en": "Musical with Oblivion.",
       "link": "https://www.teatrolyrick.com/oblivion",
       "immagine": "https://www.teatrolyrick.com/images/home/stagione-home/spettacoli-quadrate/08---oblivion-_teatro_lyrick.jpg"
+    },
+    {
+      "inizio": "2026-12-09",
+      "fine": "2027-01-09",
+      "ora": "",
+      "titolo": "I film al Ridotto del Metastasio",
+      "luogo": "sedici:noni, Ridotto del Teatro Metastasio, Assisi",
+      "descrizione_it": "Classici, film d’autore e animazione. Prossime date: 16, 20, 23, 26, 27 e 30 dicembre, 3, 6 e 9 gennaio. Intero 5 €, under 18 3,50 €.",
+      "descrizione_en": "Classics, art-house films and animation. Next dates: 16, 20, 23, 26, 27 and 30 December, 3, 6 and 9 January. €5, under 18 €3.50.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-i-film-al-ridotto-del-metastasio/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Natale-ad-Assisi-2026-I-film-al-Ridotto-del-Metastasio-scaled.webp",
+      "nota_it": "Cinema",
+      "nota_en": "Cinema"
     },
     {
       "inizio": "2026-12-10",
@@ -684,19 +723,6 @@
     },
     {
       "inizio": "2026-12-13",
-      "fine": "2026-12-13",
-      "ora": "18:00",
-      "titolo": "Concerto della Croce Rossa",
-      "luogo": "Abbazia di San Pietro, Assisi",
-      "descrizione_it": "Concerto di Natale promosso dalla Croce Rossa di Assisi.",
-      "descrizione_en": "Christmas concert organised by the Assisi Red Cross.",
-      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-concerto-croce-rossa-italiana/",
-      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/concerto-Croce-Rossa-italiana.webp",
-      "nota_it": "Concerto",
-      "nota_en": "Concert"
-    },
-    {
-      "inizio": "2026-12-13",
       "fine": "2027-01-06",
       "ora": "",
       "titolo": "XX Mostra d’arte presepiale",
@@ -748,6 +774,19 @@
       "nota_en": "Kids"
     },
     {
+      "inizio": "2026-12-16",
+      "fine": "2026-12-16",
+      "ora": "17:30",
+      "titolo": "Testimoni di guerra",
+      "luogo": "Sala della Conciliazione, Palazzo dei Priori, Assisi",
+      "descrizione_it": "Incontro con gli inviati Lorenzo Cremonesi, Francesca Romana Elisei, Lucia Goracci, Carmen Lasorella e Giammarco Sicuro.",
+      "descrizione_en": "A meeting with war reporters Lorenzo Cremonesi, Francesca Romana Elisei, Lucia Goracci, Carmen Lasorella and Giammarco Sicuro.",
+      "link": "https://www.visit-assisi.it/eventi/evento/testimoni-di-guerra-incontro-con-grandi-reporter-e-inviati-in-scenari-di-crisi/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Testimoni-di-guerra-Natale-Assisi-2026.webp",
+      "nota_it": "Incontro",
+      "nota_en": "Talk"
+    },
+    {
       "inizio": "2026-12-17",
       "fine": "2026-12-17",
       "ora": "12:30",
@@ -759,6 +798,32 @@
       "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Patto-di-Amicizia-con-Subiaco.webp"
     },
     {
+      "inizio": "2026-12-17",
+      "fine": "2026-12-17",
+      "ora": "21:00",
+      "titolo": "Concerto degli auguri",
+      "luogo": "Sala della Conciliazione, Palazzo dei Priori, Assisi",
+      "descrizione_it": "Il soprano Sarah Piccioni e il pianista Giuseppe Pelli: Verdi, Puccini, Bellini, Tosti, Cilea e Chopin.",
+      "descrizione_en": "Soprano Sarah Piccioni and pianist Giuseppe Pelli: Verdi, Puccini, Bellini, Tosti, Cilea and Chopin.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-concerto-degli-auguri/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Natale-ad-Assisi-2026-Concerto-degli-auguri.webp",
+      "nota_it": "Concerto",
+      "nota_en": "Concert"
+    },
+    {
+      "inizio": "2026-12-17",
+      "fine": "2026-12-17",
+      "ora": "21:00",
+      "titolo": "Mario Biondi – This Is What You Are",
+      "luogo": "Teatro Lyrick, Santa Maria degli Angeli",
+      "descrizione_it": "Soul e jazz: il tour per i vent’anni di “This Is What You Are”.",
+      "descrizione_en": "Soul and jazz: the tour for 20 years of “This Is What You Are”.",
+      "link": "https://www.teatrolyrick.com/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/mario-biondi-riverock-locandina-2026.webp",
+      "nota_it": "Concerto",
+      "nota_en": "Concert"
+    },
+    {
       "inizio": "2026-12-18",
       "fine": "2026-12-18",
       "ora": "21:15",
@@ -768,6 +833,45 @@
       "descrizione_en": "Classical ballet by Roma City Ballet.",
       "link": "https://www.teatrolyrick.com/lo-schiaccianoci",
       "immagine": "https://www.teatrolyrick.com/images/home/stagione-home/spettacoli-quadrate/09---lo-schiaccianoci-_teatro_lyrick.jpg"
+    },
+    {
+      "inizio": "2026-12-18",
+      "fine": "2026-12-18",
+      "ora": "11:00",
+      "titolo": "Il catalogo della mostra “Franciscus”",
+      "luogo": "Sala della Conciliazione, Palazzo dei Priori, Assisi",
+      "descrizione_it": "Presentazione del catalogo della mostra alla Rocca Maggiore, con l’artista Michelangelo Pistoletto.",
+      "descrizione_en": "Launch of the catalogue of the Rocca Maggiore exhibition, with the artist Michelangelo Pistoletto.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-presentazione-del-catalogo-della-mostra-franciscus-fratello-in-arte/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Michelangelo-Pistoletto.webp",
+      "nota_it": "Incontro",
+      "nota_en": "Talk"
+    },
+    {
+      "inizio": "2026-12-18",
+      "fine": "2026-12-18",
+      "ora": "16:00",
+      "titolo": "Natale è un dono. La biblioteca regala libri",
+      "luogo": "Biblioteca comunale, Via San Francesco 12, Assisi",
+      "descrizione_it": "Letture natalizie per bambini, a cura di Antonella Brunacci.",
+      "descrizione_en": "Christmas readings for children, with Antonella Brunacci.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-iniziative-alla-biblioteca-comunale/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Biblioteca-Comunale-di-Assisi.webp",
+      "nota_it": "Bambini",
+      "nota_en": "Kids"
+    },
+    {
+      "inizio": "2026-12-18",
+      "fine": "2027-01-06",
+      "ora": "",
+      "titolo": "“Pietà di Michelangelo” di Andrii Yermolenko",
+      "luogo": "Sala ex Pinacoteca, Piazza del Comune, Assisi",
+      "descrizione_it": "L’artista-soldato ucraino rilegge la Pietà: al posto di Cristo c’è un soldato. Un appello contro la guerra.",
+      "descrizione_en": "The Ukrainian artist and soldier reinterprets the Pietà, with a soldier in place of Christ. An appeal against war.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-esposizione-pieta-di-michelangelo-di-andrii-yermolenko/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Natale-ad-Assisi-2026-Esposizione-Pieta%CC%80-di-Michelangelo-di-Andrii-Yermolenko.webp",
+      "nota_it": "Mostra",
+      "nota_en": "Exhibition"
     },
     {
       "inizio": "2026-12-19",
@@ -831,6 +935,58 @@
       "nota_en": "Exhibition"
     },
     {
+      "inizio": "2026-12-19",
+      "fine": "2027-01-10",
+      "ora": "10:00",
+      "titolo": "Francesco nell’arte dei Madonnari",
+      "luogo": "Palazzo Monte Frumentario, Via San Francesco 10, Assisi",
+      "descrizione_it": "Opere su san Francesco di 50 maestri Madonnari. Ore 10–18, ingresso libero.",
+      "descrizione_en": "Works on Saint Francis by 50 master street painters. 10:00–18:00, free entry.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-mostra-francesco-nellarte-dei-madonnari-larte-effimera-patrimonio-collettivo/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Mostra-Madonnari-Visit-Assisi.webp",
+      "nota_it": "Mostra",
+      "nota_en": "Exhibition"
+    },
+    {
+      "inizio": "2026-12-19",
+      "fine": "2026-12-20",
+      "ora": "10:00",
+      "titolo": "La Casa di Babbo Natale",
+      "luogo": "Palazzo del Capitano del Perdono, Santa Maria degli Angeli",
+      "descrizione_it": "Laboratorio con gli elfi, letterina e un regalo per i bambini. Ore 10–19.",
+      "descrizione_en": "Workshop with the elves, letters to Santa and a gift for children. 10:00–19:00.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-la-casa-di-babbo-natale/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/La-Casa-di-Babbo-Natale-1.webp",
+      "nota_it": "Bambini",
+      "nota_en": "Kids"
+    },
+    {
+      "inizio": "2026-12-19",
+      "fine": "2026-12-19",
+      "ora": "10:00",
+      "titolo": "Storie di Giusti e Santi",
+      "luogo": "Museo della Memoria, Piazza del Vescovado 3, Assisi",
+      "descrizione_it": "Visita guidata al Museo della Memoria. 15 € più 3 € di ingresso.",
+      "descrizione_en": "Guided tour of the Museo della Memoria. €15 plus €3 entry.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-visita-guidata-storie-di-giusti-e-santi/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/visit-assisi-eventi-san-francesco-celebrazioni.webp",
+      "nota_it": "Visita guidata",
+      "nota_en": "Guided tour"
+    },
+    {
+      "inizio": "2026-12-19",
+      "fine": "2026-12-19",
+      "ora": "10:00",
+      "titolo": "Visite alla Basilica per Gaza",
+      "luogo": "Basilica di Santa Maria degli Angeli",
+      "descrizione_it": "Visite guidate alle 10, alle 15 e alle 16, a offerta libera più 2 € per le radioguide. Il ricavato va ai progetti di Emergency a Gaza.",
+      "descrizione_en": "Guided tours at 10:00, 15:00 and 16:00, by donation plus €2 for the audio sets. Proceeds go to Emergency’s projects in Gaza.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-visite-guidate-alla-basilica-di-santa-maria-in-favore-di-gaza/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Natale-ad-Assisi-2026-visite-guidate-alla-Basilica-di-Santa-Maria-in-favore-di-Gaza.webp",
+      "nota_it": "Visita guidata",
+      "nota_en": "Guided tour"
+    },
+    {
       "inizio": "2026-12-20",
       "fine": "2026-12-20",
       "ora": "15:30",
@@ -870,13 +1026,52 @@
       "nota_en": "Concert"
     },
     {
+      "inizio": "2026-12-20",
+      "fine": "2026-12-20",
+      "ora": "09:00",
+      "titolo": "Trekking sui passi di Chiara e Francesco",
+      "luogo": "Piazza San Pietro, Assisi",
+      "descrizione_it": "Escursione nei luoghi di Chiara e Francesco. Su prenotazione.",
+      "descrizione_en": "A walk through the places of Clare and Francis. Booking required.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-trekking-sui-passi-di-chiara-e-francesco/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Natale-ad-assisi-2026-trekking-sui-passi-di-chiara-e-francesco.webp",
+      "nota_it": "Trekking",
+      "nota_en": "Hike"
+    },
+    {
+      "inizio": "2026-12-20",
+      "fine": "2026-12-20",
+      "ora": "17:00",
+      "titolo": "Tutti a Oz!",
+      "luogo": "Palazzo Monte Frumentario, Via San Francesco 10, Assisi",
+      "descrizione_it": "Spettacolo per bambini dal Mago di Oz, con i piccoli allievi di Teatro Studio Assisi. Ingresso libero.",
+      "descrizione_en": "Children’s show based on The Wizard of Oz, performed by the young pupils of Teatro Studio Assisi. Free entry.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-spettacolo-teatrale-per-bambini-tutti-a-oz/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Locandina-Il-mago-di-Oz-Natale-ad-Assisi.webp",
+      "nota_it": "Bambini",
+      "nota_en": "Kids"
+    },
+    {
+      "inizio": "2026-12-20",
+      "fine": "2026-12-20",
+      "ora": "19:30",
+      "titolo": "Chiara di Dio",
+      "luogo": "Teatro Cittadella, Via degli Ancajani 3, Assisi",
+      "descrizione_it": "Musical di Carlo Tedeschi su santa Chiara. Alle 19:30 inaugurazione e visita ai locali, alle 20:30 lo spettacolo.",
+      "descrizione_en": "Musical by Carlo Tedeschi on Saint Clare. Opening and visit to the venue at 19:30, show at 20:30.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-musical-chiara-di-dio/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Natale-ad-Assisi-2026-Musical-Chiara-di-Dio.webp",
+      "nota_it": "Teatro",
+      "nota_en": "Theatre"
+    },
+    {
       "inizio": "2026-12-21",
-      "fine": "2026-12-30",
-      "ora": "18:00",
+      "fine": "2026-12-23",
+      "ora": "18:30",
       "titolo": "“Strumenti di Pace” alla Global House",
       "luogo": "Global House of Friendship and Hope, Santa Maria degli Angeli",
-      "descrizione_it": "Concerti per il dialogo tra religioni e culture, nella sala immersiva con l’opera digitale di Massimiliano Siccardi. Ore 18–19:30.",
-      "descrizione_en": "Concerts for dialogue between religions and cultures, in the immersive room with Massimiliano Siccardi’s digital artwork. 18:00–19:30.",
+      "descrizione_it": "Due concerti per il dialogo tra religioni e culture: il 21 dicembre l’Ananda Joy Choir, il 23 musica classica indiana con Gianni Ricchizzi. Offerta libera, prenotazione obbligatoria.",
+      "descrizione_en": "Two concerts for dialogue between religions and cultures: the Ananda Joy Choir on 21 December, Indian classical music with Gianni Ricchizzi on the 23rd. By donation, booking required.",
       "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-eventi-e-musica-alla-global-house/",
       "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Global-house-of-friendship-and-hope.webp",
       "nota_it": "Concerto",
@@ -892,6 +1087,19 @@
       "descrizione_en": "Concert by the Allegre Note choir.",
       "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-concerto-a-rivotorto/",
       "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Concerto-a-Rivotorto.webp",
+      "nota_it": "Concerto",
+      "nota_en": "Concert"
+    },
+    {
+      "inizio": "2026-12-22",
+      "fine": "2026-12-22",
+      "ora": "18:00",
+      "titolo": "Coro itinerante",
+      "luogo": "Da Via Sant’Antonio a Piazza del Comune, Assisi",
+      "descrizione_it": "I bambini della scuola Sant’Antonio cantano per le vie del centro con la Banda di Rivotorto.",
+      "descrizione_en": "Children from the Sant’Antonio school sing through the old town with the Rivotorto band.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-coro-itinerante/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/accensione-albero-a-San-Francesco.webp",
       "nota_it": "Concerto",
       "nota_en": "Concert"
     },
@@ -918,6 +1126,19 @@
       "descrizione_en": "Tours led by the friars at 10:30 and 15:00 on 24, 28, 29, 30, 31 December and 2, 4, 5 January. Free donation, booking required.",
       "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-visite-guidate-a-san-francesco/",
       "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/visite-guidate-a-San-Francesco.webp",
+      "nota_it": "Visita guidata",
+      "nota_en": "Guided tour"
+    },
+    {
+      "inizio": "2026-12-24",
+      "fine": "2026-12-24",
+      "ora": "09:30",
+      "titolo": "Il Natale secondo Giotto",
+      "luogo": "Biglietteria della Basilica di San Francesco, Assisi",
+      "descrizione_it": "Visita guidata: il Natale negli affreschi di Giotto. 15 € più 3 € per ingressi e auricolari.",
+      "descrizione_en": "Guided tour: Christmas in Giotto’s frescoes. €15 plus €3 for entry and earphones.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-visita-guidata-il-natale-secondo-giotto/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Il-Natale-secondo-Giotto-Basilica-di-San-Francesco-Basilica-San-Francesco-2.jpg",
       "nota_it": "Visita guidata",
       "nota_en": "Guided tour"
     },
@@ -994,6 +1215,19 @@
       "descrizione_en": "Electric bike ride to the nativity scenes of Assisi.",
       "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-e-bike-tour-tra-i-presepi/",
       "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Visit-Assisi-Le-Pietre-di-Assisi-in-e-bike.webp"
+    },
+    {
+      "inizio": "2026-12-26",
+      "fine": "2026-12-26",
+      "ora": "10:00",
+      "titolo": "Una nuova statua a Santo Stefano",
+      "luogo": "Chiesa di Santo Stefano, Assisi",
+      "descrizione_it": "Inaugurazione dell’opera donata da Franco Prosperi e presentazione del restauro della chiesa. Alle 11 la Messa.",
+      "descrizione_en": "Unveiling of the statue donated by Franco Prosperi and presentation of the church restoration. Mass at 11:00.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-messa-e-presentazione-opera-a-santo-stefano/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Natale-ad-Assisi-2026-Messa-e-presentazione-opera-a-Santo-Stefano.webp",
+      "nota_it": "Incontro",
+      "nota_en": "Talk"
     },
     {
       "inizio": "2026-12-27",
@@ -1074,6 +1308,19 @@
       "nota_en": "Nativity"
     },
     {
+      "inizio": "2026-12-27",
+      "fine": "2026-12-27",
+      "ora": "",
+      "titolo": "Trekking “bruciapanettone”",
+      "luogo": "Armenzano, Monte Subasio",
+      "descrizione_it": "Anello di circa 11 km sul Subasio, 400 m di dislivello, circa 4 ore. Gratis, prenotazione obbligatoria.",
+      "descrizione_en": "A loop of about 11 km on Mount Subasio, 400 m climb, about 4 hours. Free, booking required.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-trekking-bruciapanettone/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/trekking-bruciapanettone.webp",
+      "nota_it": "Trekking",
+      "nota_en": "Hike"
+    },
+    {
       "inizio": "2026-12-28",
       "fine": "2026-12-28",
       "ora": "21:00",
@@ -1098,6 +1345,32 @@
       "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Alla-luce-di-una-stella.webp",
       "nota_it": "Concerto",
       "nota_en": "Concert"
+    },
+    {
+      "inizio": "2026-12-28",
+      "fine": "2026-12-28",
+      "ora": "10:00",
+      "titolo": "L’evoluzione dell’arte in ambito francescano",
+      "luogo": "Basilica di Santa Chiara, Assisi",
+      "descrizione_it": "Visita guidata sul rapporto tra arte e spiritualità francescana. 15 €.",
+      "descrizione_en": "Guided tour on art and Franciscan spirituality. €15.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-visita-guidata-levoluzione-dellarte-in-ambito-francescano/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/santa-chiara-assisi.jpg",
+      "nota_it": "Visita guidata",
+      "nota_en": "Guided tour"
+    },
+    {
+      "inizio": "2026-12-28",
+      "fine": "2026-12-28",
+      "ora": "17:30",
+      "titolo": "Francesco, i suoi fratelli, le sue sorelle",
+      "luogo": "Sala della Conciliazione, Palazzo dei Priori, Assisi",
+      "descrizione_it": "Docufilm: l’intervista impossibile di Osvaldo Bevilacqua a san Francesco. Regia di Rosario M. Montesanti.",
+      "descrizione_en": "Docufilm: Osvaldo Bevilacqua’s “impossible interview” with Saint Francis. Directed by Rosario M. Montesanti.",
+      "link": "https://www.visit-assisi.it/eventi/evento/docufilm-francesco-i-suoi-fratelli-le-sue-sorelle-intervista-impossibile-di-osvaldo-bevilacqua/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Osvaldo-Bevilacqua.webp",
+      "nota_it": "Cinema",
+      "nota_en": "Cinema"
     },
     {
       "inizio": "2026-12-29",
@@ -1126,19 +1399,6 @@
     {
       "inizio": "2026-12-29",
       "fine": "2026-12-29",
-      "ora": "",
-      "titolo": "Trekking “bruciapanettone”",
-      "luogo": "Armenzano, Monte Subasio",
-      "descrizione_it": "Anello di circa 11 km sul Subasio, 400 m di dislivello, circa 4 ore. Gratis, prenotazione obbligatoria.",
-      "descrizione_en": "A loop of about 11 km on Mount Subasio, 400 m climb, about 4 hours. Free, booking required.",
-      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-trekking-bruciapanettone/",
-      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/trekking-bruciapanettone.webp",
-      "nota_it": "Trekking",
-      "nota_en": "Hike"
-    },
-    {
-      "inizio": "2026-12-29",
-      "fine": "2026-12-29",
       "ora": "11:00",
       "titolo": "Visita guidata con bollicine",
       "luogo": "Museo diocesano e Cripta di San Rufino, Assisi",
@@ -1148,6 +1408,45 @@
       "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/visita-guidata-con-bollicine.webp",
       "nota_it": "Visita guidata",
       "nota_en": "Guided tour"
+    },
+    {
+      "inizio": "2026-12-29",
+      "fine": "2026-12-29",
+      "ora": "17:00",
+      "titolo": "San Francesco d’Assisi e la musica",
+      "luogo": "Sala della Conciliazione, Palazzo dei Priori, Assisi",
+      "descrizione_it": "La musicologa Paola Maurizi presenta il suo libro sulla musica dedicata a san Francesco in otto secoli.",
+      "descrizione_en": "Musicologist Paola Maurizi presents her book on eight centuries of music in honour of Saint Francis.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-presentazione-libro-san-francesco-dassisi-e-la-musica/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Natale-ad-Assisi-2026-presentazione-libro-22San-Francesco-dAssisi-e-la-musica22.webp",
+      "nota_it": "Incontro",
+      "nota_en": "Talk"
+    },
+    {
+      "inizio": "2026-12-31",
+      "fine": "2026-12-31",
+      "ora": "10:00",
+      "titolo": "La Basilica e il Museo della Porziuncola",
+      "luogo": "Basilica di Santa Maria degli Angeli",
+      "descrizione_it": "Visita guidata alla Basilica e al museo. 15 € più 4 € di ingresso al museo.",
+      "descrizione_en": "Guided tour of the Basilica and its museum. €15 plus €4 museum entry.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-visita-guidata-basilica-di-santa-maria-degli-angeli-e-il-museo-della-porziuncola/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Basilica-di-Santa-Maria-degli-Angeli-e-il-Museo-della-Porziuncola.jpg",
+      "nota_it": "Visita guidata",
+      "nota_en": "Guided tour"
+    },
+    {
+      "inizio": "2026-12-31",
+      "fine": "2026-12-31",
+      "ora": "22:00",
+      "titolo": "Capodanno in piazza con gli Street Clerks",
+      "luogo": "Piazza del Comune, Assisi",
+      "descrizione_it": "Dj set dalle 22, poi il concerto degli Street Clerks e ancora musica fino a notte fonda.",
+      "descrizione_en": "DJ set from 22:00, then the Street Clerks live and more music late into the night.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-capodanno-in-piazza-con-gli-street-clerks/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/capodanno-2026-visit-assisi.webp",
+      "nota_it": "Festa",
+      "nota_en": "Festival"
     },
     {
       "inizio": "2027-01-01",
@@ -1226,6 +1525,19 @@
       "nota_en": "Concert"
     },
     {
+      "inizio": "2027-01-03",
+      "fine": "2027-01-03",
+      "ora": "09:00",
+      "titolo": "Trekking sui passi di Chiara e Francesco",
+      "luogo": "Piazza San Pietro, Assisi",
+      "descrizione_it": "Escursione nei luoghi di Chiara e Francesco. Su prenotazione.",
+      "descrizione_en": "A walk through the places of Clare and Francis. Booking required.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-trekking-sui-passi-di-chiara-e-francesco/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Natale-ad-assisi-2026-trekking-sui-passi-di-chiara-e-francesco.webp",
+      "nota_it": "Trekking",
+      "nota_en": "Hike"
+    },
+    {
       "inizio": "2027-01-04",
       "fine": "2027-01-04",
       "ora": "21:15",
@@ -1250,6 +1562,19 @@
       "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/spettacolo-Un-vagito-nella-notte.webp",
       "nota_it": "Teatro",
       "nota_en": "Theatre"
+    },
+    {
+      "inizio": "2027-01-04",
+      "fine": "2027-01-04",
+      "ora": "10:00",
+      "titolo": "Il Natale secondo Giotto",
+      "luogo": "Biglietteria della Basilica di San Francesco, Assisi",
+      "descrizione_it": "Visita guidata: il Natale negli affreschi di Giotto. 15 € più 3 € per ingressi e auricolari.",
+      "descrizione_en": "Guided tour: Christmas in Giotto’s frescoes. €15 plus €3 for entry and earphones.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-visita-guidata-il-natale-secondo-giotto-2/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/Il-Natale-secondo-Giotto-Basilica-di-San-Francesco-Basilica-San-Francesco-2.jpg",
+      "nota_it": "Visita guidata",
+      "nota_en": "Guided tour"
     },
     {
       "inizio": "2027-01-05",
@@ -1313,6 +1638,19 @@
       "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/p-funking-band.webp",
       "nota_it": "Gratis",
       "nota_en": "Free"
+    },
+    {
+      "inizio": "2027-01-06",
+      "fine": "2027-01-06",
+      "ora": "18:00",
+      "titolo": "Concerto della Croce Rossa",
+      "luogo": "Abbazia di San Pietro, Assisi",
+      "descrizione_it": "Concerto di Natale promosso dalla Croce Rossa di Assisi.",
+      "descrizione_en": "Christmas concert organised by the Assisi Red Cross.",
+      "link": "https://www.visit-assisi.it/eventi/evento/natale-ad-assisi-2026-concerto-croce-rossa-italiana/",
+      "immagine": "https://www.visit-assisi.it/eventi/wp-content/uploads/concerto-Croce-Rossa-italiana.webp",
+      "nota_it": "Concerto",
+      "nota_en": "Concert"
     },
     {
       "inizio": "2027-01-06",
@@ -1604,6 +1942,19 @@
       "descrizione_en": "Comedy with Ubaldo Pantani.",
       "link": "https://www.teatrolyrick.com/ubaldo-pantani",
       "immagine": "https://www.teatrolyrick.com/files/2026/07/13/23b---ubaldo-pantani-_teatro_lyrick.jpg"
+    },
+    {
+      "inizio": "2027-04-01",
+      "fine": "2027-04-01",
+      "ora": "21:15",
+      "titolo": "E se domani…",
+      "luogo": "Teatro Lyrick, Santa Maria degli Angeli",
+      "descrizione_it": "Comicità con Giorgio Panariello.",
+      "descrizione_en": "Comedy with Giorgio Panariello.",
+      "link": "https://www.teatrolyrick.com/",
+      "immagine": "https://www.teatrolyrick.com/files/2026/12/11/locandina-panariello.jpg",
+      "nota_it": "Teatro",
+      "nota_en": "Theatre"
     },
     {
       "inizio": "2027-04-06",
