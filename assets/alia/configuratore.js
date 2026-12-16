@@ -589,6 +589,7 @@ function aggiorna(){
   if(!inSede(c)){S.alloggio='nessuno';S.extra=[];}
   $('cfg-salloggio-num').textContent=S.settAlloggio;$('cfg-salloggio-lbl').textContent=S.settAlloggio===1?T.settimana:T.settimane;
   if(inSede(c)){renderAlloggi();renderExtra();}
+  mostra('f-cfg-visto',chiediVisto());campiVisto();
   renderRiepilogo();
 }
 $('cfg-dur').addEventListener('input',function(){S.settimane=+this.value;aggiorna();});
@@ -623,7 +624,7 @@ function iscrizione(){
     telefono:valore('cfg-tel'),nascita:valore('cfg-nascita'),nazionalita:valore('cfg-naz'),
     luogo_nascita:valore('cfg-luogo'),genere:scelta('cfg-genere')||'',passaporto:serveVisto()?valore('cfg-pass'):'',
     scadenza_passaporto:serveVisto()?valore('cfg-scad'):'',
-    livello:scelta('cfg-livello'),principiante:scelta('cfg-livello')===T.principiante,visto:scelta('cfg-visto'),pagamento:scelta('cfg-pag'),
+    livello:scelta('cfg-livello'),principiante:scelta('cfg-livello')===T.principiante,visto:chiediVisto()?scelta('cfg-visto'):'',pagamento:scelta('cfg-pag'),
     fattura:fattura(),sito:valore('cfg-sito'),
     note:valore('cfg-note'),lingua:D.lingua
   };
@@ -631,7 +632,9 @@ function iscrizione(){
 /* Dati per la fattura: a nome dello studente o di un ente. */
 function enteScelto(){return scelta('cfg-int')==='ente';}
 /* Con il visto servono cittadinanza, data e luogo di nascita, numero e scadenza del passaporto: diventano obbligatori. */
-function serveVisto(){return scelta('cfg-visto')===T.si;}
+/* Il corso online si segue da casa: la domanda sul visto non compare. */
+function chiediVisto(){return C().id!=='online';}
+function serveVisto(){return chiediVisto()&&scelta('cfg-visto')===T.si;}
 function campiVisto(){
   var v=serveVisto();
   $('cfg-visto-box').hidden=!v;
@@ -719,7 +722,7 @@ $('cfg-form').addEventListener('submit',function(e){
   e.preventDefault();
   var err=[],x=iscrizione();
   if(segna('f-cfg-nome',!x.nome)|segna('f-cfg-cognome',!x.cognome)|segna('f-cfg-email',!x.email)|
-     segna('f-cfg-livello',!x.livello)|segna('f-cfg-visto',!x.visto)|segna('f-cfg-pag',!x.pagamento)|
+     segna('f-cfg-livello',!x.livello)|segna('f-cfg-visto',chiediVisto()&&!x.visto)|segna('f-cfg-pag',!x.pagamento)|
      segna('f-cfg-nascita',serveVisto()&&!x.nascita)|segna('f-cfg-naz',serveVisto()&&!x.nazionalita)|segna('f-cfg-pass',serveVisto()&&!x.passaporto)|
      segna('f-cfg-luogo',serveVisto()&&!x.luogo_nascita)|segna('f-cfg-scad',serveVisto()&&!x.scadenza_passaporto)|
      segna('f-cfg-ind',!x.fattura.indirizzo)|segna('f-cfg-cap',!x.fattura.cap)|segna('f-cfg-citta',!x.fattura.citta)|
