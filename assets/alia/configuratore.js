@@ -203,12 +203,12 @@ function campo(id,label,input,fac){return '<div class="cfg-field" id="f-'+id+'">
 var opzioniDate=D.date_inizio.filter(function(d){return fromIso(d)>=OGGI;}).map(function(d){return '<option value="'+d+'">'+esc(giorno(fromIso(d)))+'</option>';}).join('');
 function chiuso(d){var s=iso(d);return D.chiusure.some(function(c){return s>=c.dal&&s<=c.al;});}
 /* "Altre date": tutti i lunedì, divisi per mese, fino all'ultima chiusura in calendario (oltre non si
-   conoscono le chiusure). Esclusi quelli già nel menu principale e quelli in cui la scuola è chiusa. */
+   conoscono le chiusure). Esclusi quelli già nel menu principale, quelli in cui la scuola è chiusa e "lunedi_esclusi" (alia.json). */
 function opzioniLunedi(){
   var fine=D.chiusure.map(function(c){return c.al;}).concat(D.date_inizio).sort().pop(),h='',mese='';
   var d=new Date(OGGI);d.setDate(d.getDate()+(8-d.getDay())%7);
   for(;iso(d)<=fine;d.setDate(d.getDate()+7)){
-    if(chiuso(d)||D.date_inizio.indexOf(iso(d))>=0)continue;
+    if(chiuso(d)||D.date_inizio.concat(D.lunedi_esclusi).indexOf(iso(d))>=0)continue;
     var m=d.toLocaleDateString(LOC,{month:'long',year:'numeric'});
     if(m!==mese){h+=(mese?'</optgroup>':'')+'<optgroup label="'+esc(m)+'">';mese=m;}
     h+='<option value="'+iso(d)+'">'+esc(giorno(d))+'</option>';
