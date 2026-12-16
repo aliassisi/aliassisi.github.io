@@ -17,7 +17,8 @@ var T=IT?{
   n_lezioni:'Numero di lezioni',lezione:'lezione',lezioni:'lezioni',a_lezione:'a lezione',da:'da',
   a_studente:'{p} a studente',prezzo_gruppo:'Il prezzo è per tutto il gruppo.',
   inizio:'Data di inizio',inizio_prev:'Date d’inizio per tutti i livelli',scegli:'— Scegli —',
-  altre_date:'Per altre date, sempre di lunedì, per favore, <a href="mailto:info@aliassisi.it">scrivici</a>.',
+  altre_date:'Altre date…',altre_lunedi:'Altre date, sempre di lunedì',
+  altre_scrivi:'Per altre date per favore, <a href="mailto:info@aliassisi.it">scrivici</a>.',
   data_pref:'Data di inizio preferita',
   orari:'Gli orari delle lezioni si concordano dopo la conferma dell’iscrizione.',
   disponibili_dal:'Lezioni dal {a} al {b}.',
@@ -85,7 +86,8 @@ var T=IT?{
   n_lezioni:'Number of lessons',lezione:'lesson',lezioni:'lessons',a_lezione:'per lesson',da:'from',
   a_studente:'{p} per student',prezzo_gruppo:'The price is for the whole group.',
   inizio:'Start date',inizio_prev:'Start dates for all levels',scegli:'— Select —',
-  altre_date:'For other dates, always on a Monday, please <a href="mailto:info@aliassisi.it">write to us</a>.',
+  altre_date:'Other dates…',altre_lunedi:'Other dates, always on a Monday',
+  altre_scrivi:'For other dates, please <a href="mailto:info@aliassisi.it">write to us</a>.',
   data_pref:'Preferred start date',
   orari:'We agree the lesson times after confirming your enrolment.',
   disponibili_dal:'Lessons from {a} to {b}.',
@@ -200,6 +202,20 @@ function sezione(id,label,dentro){return '<div class="cfg-section" id="'+id+'"><
 function campo(id,label,input,fac){return '<div class="cfg-field" id="f-'+id+'"><label for="'+id+'">'+label+(fac?' <span class="cfg-opt">('+T.facoltativo+')</span>':'')+'</label>'+input+'</div>';}
 var opzioniDate=D.date_inizio.filter(function(d){return fromIso(d)>=OGGI;}).map(function(d){return '<option value="'+d+'">'+esc(giorno(fromIso(d)))+'</option>';}).join('');
 function chiuso(d){var s=iso(d);return D.chiusure.some(function(c){return s>=c.dal&&s<=c.al;});}
+/* "Altre date": tutti i lunedì, divisi per mese, fino all'ultima chiusura in calendario (oltre non si
+   conoscono le chiusure). Esclusi quelli già nel menu principale e quelli in cui la scuola è chiusa. */
+function opzioniLunedi(){
+  var fine=D.chiusure.map(function(c){return c.al;}).concat(D.date_inizio).sort().pop(),h='',mese='';
+  var d=new Date(OGGI);d.setDate(d.getDate()+(8-d.getDay())%7);
+  for(;iso(d)<=fine;d.setDate(d.getDate()+7)){
+    if(chiuso(d)||D.date_inizio.indexOf(iso(d))>=0)continue;
+    var m=d.toLocaleDateString(LOC,{month:'long',year:'numeric'});
+    if(m!==mese){h+=(mese?'</optgroup>':'')+'<optgroup label="'+esc(m)+'">';mese=m;}
+    h+='<option value="'+iso(d)+'">'+esc(giorno(d))+'</option>';
+  }
+  return h+(mese?'</optgroup>':'');
+}
+var opzioniAltre=opzioniLunedi();
 var wrap=$('cfg-wrap');
 wrap.innerHTML=
   '<h3>'+T.titolo+'</h3><p class="cfg-subtitle">'+(BLOCCATO?T.sottotitolo:T.sottotitolo_tutti)+'</p>'+
@@ -212,9 +228,10 @@ wrap.innerHTML=
   sezione('s-lezioni',T.n_lezioni,'<div class="week-row"><input id="cfg-nlez" type="range" min="1" max="60" step="1" value="10"><div class="week-display"><span id="cfg-nlez-num" class="week-num">10</span><span id="cfg-nlez-lbl" class="week-lbl"></span></div></div><div id="cfg-nlez-hint" class="tier-hint"></div>')+
   sezione('s-data',T.inizio,
     '<div class="date-row" id="cfg-data-sett">'+
-      '<div class="date-field"><label for="cfg-startsel">'+T.inizio_prev+'</label><select id="cfg-startsel"><option value="">'+T.scegli+'</option>'+opzioniDate+'</select></div>'+
+      '<div class="date-field"><label for="cfg-startsel">'+T.inizio_prev+'</label><select id="cfg-startsel"><option value="">'+T.scegli+'</option>'+opzioniDate+(opzioniAltre?'<option value="altre">'+T.altre_date+'</option>':'')+'</select></div>'+
+      '<div class="date-field" id="cfg-altre-box" hidden><label for="cfg-altresel">'+T.altre_lunedi+'</label><select id="cfg-altresel"><option value="">'+T.scegli+'</option>'+opzioniAltre+'</select></div>'+
     '</div>'+
-    '<p id="cfg-data-nota" class="cfg-altre-date"><i class="ti ti-mail" aria-hidden="true"></i><span>'+T.altre_date+'</span></p>'+
+    '<p id="cfg-data-nota" class="cfg-altre-date"><i class="ti ti-mail" aria-hidden="true"></i><span>'+T.altre_scrivi+'</span></p>'+
     '<div class="date-row" id="cfg-data-lez"><div class="date-field"><label for="cfg-dpref">'+T.data_pref+'</label><input type="date" id="cfg-dpref"></div></div>'+
     '<p id="cfg-data-pac" class="cfg-fixed"></p>'+
     '<div id="cfg-range" class="tier-hint"></div>')+
@@ -371,8 +388,13 @@ function renderFormule(){
 }
 
 /* ---------- DATE ---------- */
-function resetDate(){$('cfg-startsel').value='';$('cfg-dpref').value='';}
-$('cfg-startsel').addEventListener('change',function(){S.inizio=this.value?fromIso(this.value):null;aggiorna();});
+function resetDate(){$('cfg-startsel').value='';$('cfg-altresel').value='';$('cfg-altre-box').hidden=true;$('cfg-dpref').value='';}
+$('cfg-startsel').addEventListener('change',function(){
+  var altre=this.value==='altre',v=altre?$('cfg-altresel').value:this.value;
+  $('cfg-altre-box').hidden=!altre;
+  S.inizio=v?fromIso(v):null;aggiorna();
+});
+$('cfg-altresel').addEventListener('change',function(){S.inizio=this.value?fromIso(this.value):null;aggiorna();});
 $('cfg-dpref').addEventListener('change',function(){S.inizio=this.value?fromIso(this.value):null;aggiorna();});
 
 /* Fine corso: si contano le settimane da lunedì a venerdì. Una settimana con la scuola chiusa
