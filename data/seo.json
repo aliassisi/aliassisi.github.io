@@ -6,7 +6,8 @@
   "noindex": [
     "search/",
     "en/search/",
-    "en/shop/"
+    "en/shop/",
+    "tessera/"
   ],
   "canonical": {
     "product/corso-di-inglese-standard/": "product/standard/",
