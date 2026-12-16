@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="referrer" content="no-referrer">
+<title>Student card · Tessera – Accademia Lingua Italiana Assisi</title>
+<link rel="stylesheet" href="../assets/alia/fonts/fonts.css?v=56427fab">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f0eae5;color:#2d4058;font:400 16px/1.5 Inter,'Helvetica Neue',Arial,sans-serif}
+main{max-width:440px;margin:0 auto;padding:20px 14px 32px}
+[hidden]{display:none!important}
+.card{background:#fff;border:1px solid #ddd5c6;border-radius:14px;overflow:hidden}
+.logo{padding:20px 22px 16px}
+.logo img{display:block;width:230px;max-width:100%;height:auto}
+.stato{padding:13px 22px;color:#fff;background:#6a7081}
+.stato b{display:block;font-size:22px;line-height:1.25;font-weight:600}
+.stato time{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.valida{background:#1f6b43}
+.scaduta{background:#a3262a}
+.futura{background:#3d5570}
+.dati{padding:20px 22px 4px}
+h1,.nome{font-family:'Cormorant Garamond',Garamond,Georgia,serif;color:#3d5570;margin:0}
+h1{font-size:21px;line-height:1.25;font-weight:500;font-style:italic}
+.nome{margin-top:16px;font-size:36px;line-height:1.1;font-weight:600;overflow-wrap:anywhere}
+.date{display:flex;gap:28px;margin:16px 0 0}
+.date dt{font-size:13px;color:#6a7081}
+.date dd{margin:0;font-size:18px;font-weight:600}
+.disegno{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.piede{border-top:1px solid #ddd5c6;padding:14px 22px 18px;font-size:13px;color:#6a7081}
+.piede a,.msg a{color:#3d5570}
+.nota{margin:14px 4px 0;font-size:13px;color:#545b6b}
+.msg{padding:22px}
+.msg p{margin:0 0 8px}
+.msg button{margin-top:8px;border:0;border-radius:6px;background:#fec15f;color:#2d4058;font:600 15px Inter,Arial,sans-serif;padding:11px 18px;cursor:pointer}
+i{color:#6a7081}
+</style>
+<!-- seo:start -->
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://aliassisi.it/tessera/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Accademia Lingua Italiana Assisi">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Student card · Tessera – Accademia Lingua Italiana Assisi">
+<meta property="og:url" content="https://aliassisi.it/tessera/">
+<meta property="og:image" content="https://aliassisi.it/assets/uploads/2026/03/Assisi-panorama.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body data-pagefind-ignore="all">
+<main>
+  <div class="card">
+    <div class="logo"><img src="https://aliassisi.it/assets/uploads/elementor/thumbs/logo-school-ok-2-ro455tc5yf9g7xaq5c1ou1k21dzimgwky32j1evb3y.png" width="220" height="79" alt="Accademia Lingua Italiana Assisi"></div>
+    <div id="msg" class="msg" aria-live="polite"><p>Loading your card… <i>Apro la tessera…</i></p></div>
+    <div id="tessera" hidden>
+      <div id="stato" class="stato"><b id="stato-testo"></b><time id="ora"></time></div>
+      <div class="dati">
+        <h1>Tessera anno accademico <span id="anno"></span><br>Corso di lingua e cultura italiana</h1>
+        <p class="nome" id="nome"></p>
+        <dl class="date">
+          <div><dt>From · Dal</dt><dd id="dal"></dd></div>
+          <div><dt>To · Al</dt><dd id="al"></dd></div>
+        </dl>
+      </div>
+      <img class="disegno" src="disegno-assisi.jpg" width="1100" height="703" alt="">
+    </div>
+    <div class="piede">Via Santa Maria delle Rose, 17 · 06081 Assisi (PG)<br><a href="tel:+39075815281">+39 075 815281</a> · <a href="mailto:info@aliassisi.it">info@aliassisi.it</a></div>
+  </div>
+  <p class="nota" id="nota" hidden>Show this page, not a screenshot: the clock must be moving.<br><i>Mostra questa pagina, non uno screenshot: l'orologio deve muoversi.</i></p>
+</main>
+<script>
+(function(){
+  // Indirizzo dello script collegato al foglio della segreteria.
+  var SERVIZIO='https://script.google.com/macros/s/AKfycbwDHXDspuiKKErcf4m_TVvSP5dhvE8YAGEHHOkzerVFLCksaSBH0Z0vCZmA-kuKmmog-A/exec';
+  var $=function(id){return document.getElementById(id);};
+  var codice=(new URLSearchParams(location.search).get('c')||'').trim();
+  var scarto=0;
+
+  function messaggio(en,it,riprova){
+    var m=$('msg'); m.textContent='';
+    [[en,'p'],[it,'i']].forEach(function(x){var p=document.createElement('p'),e=x[1]==='i'?p.appendChild(document.createElement('i')):p;e.textContent=x[0];m.appendChild(p);});
+    if(riprova){var b=document.createElement('button');b.type='button';b.textContent='Try again · Riprova';b.onclick=carica;m.appendChild(b);}
+    m.hidden=false; $('tessera').hidden=true; $('nota').hidden=true;
+  }
+  function data(iso){var p=iso.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
+  function anno(iso){var a=+iso.slice(0,4);if(+iso.slice(5,7)<9)a--;return a+' – '+(a+1);}
+  function orologio(){
+    $('ora').textContent=new Date(Date.now()+scarto).toLocaleString('it-IT',{timeZone:'Europe/Rome',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  }
+  function mostra(d){
+    // L'ora arriva dal servizio: cambiare la data del telefono non serve a niente.
+    scarto=d.ora-Date.now();
+    var s={valida:'Valid · Valida',scaduta:'Expired · Scaduta',futura:'Not valid yet · Non ancora valida'};
+    $('stato').className='stato '+d.stato;
+    $('stato-testo').textContent=s[d.stato];
+    $('nome').textContent=d.nome+' '+d.cognome;
+    $('dal').textContent=data(d.dal); $('al').textContent=data(d.al); $('anno').textContent=anno(d.dal);
+    orologio();
+    $('msg').hidden=true; $('tessera').hidden=false; $('nota').hidden=d.stato!=='valida';
+  }
+  function carica(){
+    if(!/^[a-z0-9]{16,40}$/i.test(codice)) return messaggio('This link is not complete. Open it again from our email.','Il link non è completo. Aprilo di nuovo dalla nostra email.');
+    messaggio('Loading your card…','Apro la tessera…');
+    fetch(SERVIZIO+'?t='+encodeURIComponent(codice)).then(function(r){return r.json();}).then(function(d){
+      if(d.ok) mostra(d);
+      else messaggio('This card does not exist. Please ask the school office.','Questa tessera non esiste. Chiedi in segreteria.');
+    }).catch(function(){messaggio('The card did not load. Check your connection.','La tessera non si è aperta. Controlla la connessione.',true);});
+  }
+  setInterval(function(){if(!$('tessera').hidden)orologio();},1000);
+  // Una pagina rimasta aperta si ricontrolla quando torna in primo piano.
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&!$('tessera').hidden)carica();});
+  carica();
+})();
+</script>
+</body>
+</html>
