@@ -99,6 +99,8 @@ def dati(ali, cfg, lingua):
         "link": LINK[lingua],
         "corsi": corsi(ali, lingua),
         "date_inizio": sorted(ali["date_inizio"]),
+        # Mondays not offered under "Altre date", besides the closures.
+        "lunedi_esclusi": ali.get("lunedi_esclusi", []),
         "chiusure": [{"dal": c["dal"], "al": c["al"], "nome": c[lingua]} for c in ali["chiusure"]],
         "alloggi": [{
             "id": a["id"], "icona": a["icona"], "prezzi": a.get("prezzi"), "senza_prezzo": a.get("senza_prezzo", False), **a[lingua],
