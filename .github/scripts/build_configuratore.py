@@ -81,6 +81,7 @@ def corsi(ali, lingua):
                          "prezzi": {int(n): p for n, p in f["prezzi"].items()}} for f in formule],
         })
     # One price for a fixed number of lessons: no choice of format or number.
+    # Keep "online" in "formula": the Gestionale reads it there to know the course is online.
     c = ali["online_piano_piano"]
     t = in_lingua(c, lingua)
     out.append({

@@ -14,7 +14,7 @@ Fields in a course's "en" block replace the Italian ones for English pages.
 The private and online lessons pages come from the "privati" and "online"
 blocks. Their "modello" names the template: corso-privato.html and
 corso-privato-en.html, corso-online.html and corso-online-en.html.
-The "Online piano piano" pages (English: "Online at ease") come from the
+The "Piano piano" pages (English: "At ease") come from the
 "online_piano_piano" block and corso-piano-piano.html, corso-piano-piano-en.html.
 The Italian&Calendimaggio pages come from the "calendimaggio" block and
 corso-calendimaggio.html, corso-calendimaggio-en.html. A language with no

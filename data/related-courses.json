@@ -79,9 +79,9 @@
       "suggerimenti": ["online_piano_piano", "privati", "programmi"]
     },
     "online_piano_piano": {
-      "it": {"titolo": "Online piano piano", "url": "product/online-piano-piano",
+      "it": {"titolo": "Piano piano", "url": "product/online-piano-piano",
              "sottotitolo": ["6 lezioni in autoapprendimento", "+ 2 individuali online"]},
-      "en": {"titolo": "Online at ease", "url": "en/product/online-at-ease",
+      "en": {"titolo": "At ease", "url": "en/product/online-at-ease",
              "sottotitolo": ["6 self-study lessons", "+ 2 one-on-one online"]},
       "suggerimenti": ["online", "privati", "programmi"]
     },
