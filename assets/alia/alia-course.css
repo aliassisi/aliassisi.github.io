@@ -124,6 +124,10 @@
 .ali-course .meeting [type=text]{display:block;width:100%;box-sizing:border-box;margin:0;padding:6px 8px;font:inherit;color:inherit;background:var(--white);border:1px solid var(--ink);border-radius:6px}
 .ali-course .meeting :disabled{opacity:.5}
 .ali-course .meeting .meeting-err{margin:0 0 10px;font-weight:600}
+.ali-course .cta.row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px}
+.ali-course .btn.line{background:transparent;box-shadow:inset 0 0 0 1px var(--ink)}
+.ali-course .btn.line:hover{background:var(--ink);color:var(--white)}
+.ali-course .cta .meeting{max-width:360px}
 .ali-course .others{list-style:none;margin:0;padding:0}
 /* Filetto sopra "Altri corsi": lo separa dal contenuto della pagina. */
 .ali-course section:has(.others)>.wrap::before{content:"";display:block;border-top:1px solid var(--deep);margin-bottom:56px}
