@@ -53,6 +53,11 @@ and run the build script.
   `italiancookingfood`; the script refuses it.
 - English pages use `corso-contenuto-en.html`. Each course's `"en"` block in
   `data/alia.json` holds the English texts and pages.
+- "Piano piano" (EN "At ease"): block `"online_piano_piano"` in `data/alia.json`, one price for
+  8 lessons. Templates `corso-piano-piano.html` and `-en.html`. After a price change run
+  `build_corsi.py` and `build_configuratore.py`, and update the price in `data/seo.json`.
+- `product-category/online/` and `en/product-category/online-en/` list the online courses (private lessons and
+  "Piano piano"), like the Intensivi page. Edited by hand. The menu, footer and home link there.
 - Enrolment: every "Iscriviti" button opens the configurator with the course chosen
   (`configuratore/index.html?corso=<id>`, `&tema=N`, `&formula=N`). The configurator
   is built by `python3 -I .github/scripts/build_configuratore.py .` from `data/alia.json`

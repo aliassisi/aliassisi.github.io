@@ -1,0 +1,104 @@
+<!--
+Main content of the "At ease" page (English version of "Piano piano"),
+for use inside its WordPress page. .github/scripts/build_corsi.py fills each {{name}}
+from the "online_piano_piano" block of data/alia.json (its "en" block replaces the
+Italian fields). Styles are in alia-course.css. This comment does not appear in the pages.
+-->
+<div class="ali-course">
+  <section>
+    <div class="wrap">
+      <h2>Course features</h2>
+      <dl class="facts">
+        <div><dt>Course</dt><dd>8 classes<small>6 self-study + 2 one-on-one</small></dd></div>
+        <div><dt>Levels</dt><dd>Beginner to C2</dd></div>
+        <div><dt>Where</dt><dd>Online<small>online platform and virtual classroom</small></dd></div>
+        <div><dt>Price</dt><dd>{{prezzo}} €<small>the whole course</small></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="themes" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+        <div>
+          <h3>6 self-study lessons</h3>
+          <p>You study by yourself on our online platform, whenever you like and at your own pace.</p>
+        </div>
+        <div>
+          <h3>2 live-streamed one-on-one lessons</h3>
+          <p>You and your teacher, live in the virtual classroom. Each lesson lasts 50 minutes, on the days and at the times you prefer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Plan your course</h2>
+      <div class="themes steps">
+        <div>
+          <h3>1. Let’s talk</h3>
+          <p>Book an online meeting to talk about your course.</p>
+          {{meeting}}
+        </div>
+        <div>
+          <h3>2. The test</h3>
+          <p>If you are not a beginner, the test, written and oral, takes place online before the course starts.</p>
+        </div>
+        <div>
+          <h3>3. Your times</h3>
+          <p>Tell us the days and times that work for you for the 2 one-on-one lessons. We will do our best to fit them.</p>
+        </div>
+        <div>
+          <h3>4. Off you go</h3>
+          <p>You receive access to the platform, the course materials, the dates of your one-on-one lessons and the link to the virtual classroom.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="costi">
+    <div class="wrap">
+      <h2>Fees</h2>
+      <div class="tablewrap">
+        <table class="prices">
+          <thead><tr><th>Course</th><th class="num">Price</th><th>Enrol</th></tr></thead>
+          <tbody><tr>
+            <td>At ease<small>6 self-study lessons + 2 live-streamed one-on-one lessons</small></td>
+            <td class="num">{{prezzo}} €</td>
+            <td><a class="btn small" href="{{iscrizione}}">Enrol</a></td>
+          </tr></tbody>
+        </table>
+      </div>
+      <p class="cta" style="display:flex;gap:16px;flex-wrap:wrap">
+        <a class="btn" href="{{iscrizione}}">Enrol</a>
+        <a class="btn" style="background:transparent;border:1px solid var(--ink)" href="{{scrivici}}">Write to us</a>
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <details class="fold">
+        <summary><h2>Booking and cancellation</h2></summary>
+        <div class="fold-body narrow-l">
+          <p>Enrol with our <a class="inl" href="{{iscrizione}}">online form</a>. We will contact you within 1 working day. The course starts after your enrolment is confirmed, once we have agreed the times of the one-on-one lessons.</p>
+          <p>All times are Italian time, GMT +1. Please be at your computer or phone at least five minutes before your lesson starts.</p>
+          <p>To cancel a booked one-on-one lesson, email <a class="inl" href="mailto:info@aliassisi.it">info@aliassisi.it</a> at least 24 hours before it starts, and it will be rescheduled. Lessons cancelled later cannot be rescheduled.</p>
+          <p>The course must be completed within 12 months.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Other courses</h2>
+      <ul class="others">
+{{altri_corsi}}
+      </ul>
+    </div>
+  </section>
+</div>
+{{meeting_js}}

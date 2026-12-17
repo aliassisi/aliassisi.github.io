@@ -15,7 +15,7 @@ Courses, prices, start dates and closures come from alia.json. Accommodation,
 extra services, activities and payment methods come from configuratore.json.
 
 A course page opens the configurator with ?corso=<id> (the course id in
-alia.json, or "privati", "online", "calendimaggio"). The configurator then
+alia.json, or "privati", "online", "online_piano_piano", "calendimaggio"). The configurator then
 shows only that course. &tema=N picks a theme, &formula=N a row of the
 private or online lessons price table.
 
@@ -37,7 +37,7 @@ ICONE = {
     "esame_intensivo": "ti-certificate", "esame_super": "ti-rosette",
     "religiosi_22": "ti-building-church", "religiosi_26": "ti-building-church",
     "tematico_22": "ti-palette", "tematico_26": "ti-photo",
-    "privati": "ti-user", "online": "ti-device-laptop", "calendimaggio": "ti-flag",
+    "privati": "ti-user", "online": "ti-device-laptop", "online_piano_piano": "ti-device-laptop", "calendimaggio": "ti-flag",
 }
 # Links of the enrolment form to the conditions the student accepts.
 LINK = {
@@ -80,6 +80,15 @@ def corsi(ali, lingua):
             "formule": [{"nome": f["nome"], "nota": f["nota"], "studenti": f.get("studenti", 1),
                          "prezzi": {int(n): p for n, p in f["prezzi"].items()}} for f in formule],
         })
+    # One price for a fixed number of lessons: no choice of format or number.
+    # Keep "online" in "formula": the Gestionale reads it there to know the course is online.
+    c = ali["online_piano_piano"]
+    t = in_lingua(c, lingua)
+    out.append({
+        "id": "online_piano_piano", "tipo": "lezioni", "icona": ICONE["online_piano_piano"], "nome": t["nome"],
+        "in_sede": False, "fisse": c["lezioni"], "prezzo": c["prezzo"],
+        "formule": [{"nome": t["formula"], "nota": "", "studenti": 1, "prezzi": {c["lezioni"]: c["prezzo"]}}],
+    })
     c = ali["calendimaggio"]
     out.append({
         "id": "calendimaggio", "tipo": "pacchetto", "icona": ICONE["calendimaggio"],

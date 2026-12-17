@@ -72,11 +72,18 @@
       "suggerimenti": ["super_intensivo", "online", "programmi"]
     },
     "online": {
-      "it": {"titolo": "Online", "url": "product/online-italian",
-             "sottotitolo": ["Lezioni da 50 minuti", "Da principianti a C2 · su Zoom"]},
-      "en": {"titolo": "Online", "url": "en/product/online-italian",
-             "sottotitolo": ["50-minute lessons", "Beginner to C2 · on Zoom"]},
-      "suggerimenti": ["privati", "standard", "programmi"]
+      "it": {"titolo": "Lezioni private online", "url": "product/online-italian",
+             "sottotitolo": ["Lezioni da 50 minuti", "Da principianti a C2"]},
+      "en": {"titolo": "Private online lessons", "url": "en/product/online-italian",
+             "sottotitolo": ["50-minute lessons", "Beginner to C2"]},
+      "suggerimenti": ["online_piano_piano", "privati", "programmi"]
+    },
+    "online_piano_piano": {
+      "it": {"titolo": "Piano piano", "url": "product/online-piano-piano",
+             "sottotitolo": ["6 lezioni in autoapprendimento", "+ 2 individuali online"]},
+      "en": {"titolo": "At ease", "url": "en/product/online-at-ease",
+             "sottotitolo": ["6 self-study lessons", "+ 2 one-on-one online"]},
+      "suggerimenti": ["online", "privati", "programmi"]
     },
     "programmi": {
       "it": {"titolo": "Programmi", "url": "product/programs",
