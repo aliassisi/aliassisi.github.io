@@ -199,6 +199,8 @@ function alloggio(){return D.alloggi.filter(function(a){return a.id===S.alloggio
 function camera(){return alloggio().camere.filter(function(r){return r.id===S.camera;})[0];}
 /* L'email per chiedere informazioni: l'oggetto dice di quale corso. */
 function mailInfo(c){return 'mailto:'+D.email+'?subject='+encodeURIComponent(T.oggetto_info+': '+c.nome).replace(/'/g,'%27');}
+/* Un corso con un numero fisso di lezioni ("fisse") ha un prezzo unico: niente scelta di formula e numero. */
+function nLezioni(c){return c.fisse||S.lezioni;}
 function inSede(c){return c.tipo!=='lezioni'||c.in_sede;}
 
 /* ---------- STRUTTURA ---------- */
@@ -316,6 +318,7 @@ function mostra(id,si){$(id).style.display=si?'':'none';}
 /* ---------- CORSI ---------- */
 function prezzoScheda(c){
   if(c.tipo==='settimane')return eur(tariffa(c,S.settimane).ppw)+' '+T.a_sett;
+  if(c.fisse)return eur(c.prezzo);
   if(c.tipo==='lezioni')return T.da+' '+eur(minimoLezione(c))+' '+T.a_lezione;
   return eur(c.prezzo);
 }
@@ -552,6 +555,7 @@ function voci(){
     var t=tariffa(c,S.settimane);
     v.push([c.nome+(c.temi.length?' · '+c.temi[S.tema]:''),settimane(S.settimane)+' × '+eur(t.ppw),t.ppw*S.settimane]);
   } else if(c.tipo==='lezioni'){
+    if(c.fisse){v.push([c.nome,c.formule[0].nome,c.prezzo]);return v;}
     var f=c.formule[S.formula],p=prezzoLezioni(f,S.lezioni);
     v.push([c.nome+' · '+f.nome,lezioni(S.lezioni)+(f.studenti>1?', '+fmt(T.a_studente,{p:eur(Math.round(p/f.studenti*100)/100)}):''),p]);
   } else v.push([c.nome,'',c.prezzo]);
@@ -590,7 +594,7 @@ function aggiorna(){
     $('cfg-tema').innerHTML=c.temi.map(function(t,i){return '<option value="'+i+'"'+(i===S.tema?' selected':'')+'>'+esc(t)+'</option>';}).join('');
   }
   mostra('ptoggle',sett);mostra('price-table',sett);if(sett)renderTariffe();
-  mostra('s-formula',lez);mostra('s-lezioni',lez);
+  mostra('s-formula',lez&&!c.fisse);mostra('s-lezioni',lez&&!c.fisse);
   if(lez){
     $('cfg-nlez-num').textContent=S.lezioni;$('cfg-nlez-lbl').textContent=S.lezioni===1?T.lezione:T.lezioni;
     renderFormule();
@@ -611,7 +615,7 @@ function aggiorna(){
     $('cfg-tier-hint').innerHTML='<i class="ti ti-tag" style="font-size:13px;vertical-align:-2px"></i> '+nomeTariffa(t)+' · '+eur(t.ppw)+' '+T.a_sett;
   }
   renderSoggiorno();
-  if(lez)$('cfg-range').innerHTML=(c.dal&&c.al?esc(fmt(T.disponibili_dal,{a:giorno(fromIso(c.dal)),b:giorno(fromIso(c.al))}))+' ':'')+(inSede(c)?T.orari:T.orari_online);
+  if(lez)$('cfg-range').innerHTML=(c.dal&&c.al?esc(fmt(T.disponibili_dal,{a:giorno(fromIso(c.dal)),b:giorno(fromIso(c.al))}))+' ':'')+(inSede(c)||c.fisse?T.orari:T.orari_online);
   mostra('s-alloggio',inSede(c));mostra('s-extra',inSede(c));
   if(!inSede(c)){S.alloggio='nessuno';S.extra=[];}
   $('cfg-salloggio-num').textContent=S.settAlloggio;$('cfg-salloggio-lbl').textContent=S.settAlloggio===1?T.settimana:T.settimane;
@@ -639,9 +643,9 @@ function iscrizione(){
     corso:c.id,corso_nome:c.nome,
     tema:c.tipo==='settimane'&&c.temi.length?c.temi[S.tema]:null,
     formula:c.tipo==='lezioni'?c.formule[S.formula].nome:null,
-    lezioni:c.tipo==='lezioni'?S.lezioni:null,
+    lezioni:c.tipo==='lezioni'?nLezioni(c):null,
     settimane:c.tipo==='settimane'?S.settimane:null,
-    lezioni_totali:c.tipo==='settimane'?c.ore*S.settimane:(c.tipo==='lezioni'?S.lezioni:null),
+    lezioni_totali:c.tipo==='settimane'?c.ore*S.settimane:(c.tipo==='lezioni'?nLezioni(c):null),
     inizio:a?iso(a):null,fine:b?iso(b):null,
     alloggio:inSede(c)&&S.alloggio!=='nessuno'?alloggio().nome+(alloggio().camere.length?' · '+camera().nome:''):null,
     settimane_alloggio:inSede(c)&&S.alloggio!=='nessuno'?settAlloggio():null,
@@ -659,8 +663,8 @@ function iscrizione(){
 /* Dati per la fattura: a nome dello studente o di un ente. */
 function enteScelto(){return scelta('cfg-int')==='ente';}
 /* Con il visto servono cittadinanza, data e luogo di nascita, numero e scadenza del passaporto: diventano obbligatori. */
-/* Il corso online si segue da casa: la domanda sul visto non compare. */
-function chiediVisto(){return C().id!=='online';}
+/* I corsi online si seguono da casa: la domanda sul visto non compare. */
+function chiediVisto(){return inSede(C());}
 function serveVisto(){return chiediVisto()&&scelta('cfg-visto')===T.si;}
 function campiVisto(){
   var v=serveVisto();

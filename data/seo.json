@@ -119,6 +119,14 @@
       "title": "Intensive Italian courses in Assisi – Accademia Lingua Italiana Assisi",
       "description": "Intensive and super intensive Italian courses in Assisi: small-group lessons in the morning and one-to-one lessons in the afternoon."
     },
+    "product-category/online/": {
+      "title": "Corsi di italiano online – Accademia Lingua Italiana Assisi",
+      "description": "Corsi di italiano online con i docenti dell’Accademia Lingua Italiana Assisi: lezioni private oppure Online piano piano, 8 lezioni con i tuoi tempi."
+    },
+    "en/product-category/online-en/": {
+      "title": "Online Italian courses – Accademia Lingua Italiana Assisi",
+      "description": "Online Italian courses with the teachers of Accademia Lingua Italiana Assisi: private lessons, or Online at ease, 8 classes at your own pace."
+    },
     "product/standard/": {
       "title": "Corso standard di italiano ad Assisi – Accademia Lingua Italiana Assisi"
     },
@@ -146,12 +154,20 @@
       "description": "Private Italian courses in Assisi: one-to-one or small-group lessons, on the days and at the times you prefer. General Italian, CILS exams, thematic courses."
     },
     "product/online-italian/": {
-      "title": "Corsi di italiano online – Accademia Lingua Italiana Assisi",
-      "description": "Lezioni di italiano online su Zoom con i docenti dell’Accademia Lingua Italiana Assisi, nei giorni e negli orari che preferisci. Tutti i livelli, preparazione CILS."
+      "title": "Lezioni private di italiano online – Accademia Lingua Italiana Assisi",
+      "description": "Lezioni private di italiano online con i docenti dell’Accademia Lingua Italiana Assisi, nei giorni e negli orari che preferisci. Tutti i livelli, preparazione CILS."
     },
     "en/product/online-italian/": {
-      "title": "Online Italian lessons – Accademia Lingua Italiana Assisi",
-      "description": "Online Italian lessons on Zoom with the teachers of Accademia Lingua Italiana Assisi, on the days and at the times you prefer. All levels, CILS preparation."
+      "title": "Private online Italian lessons – Accademia Lingua Italiana Assisi",
+      "description": "Private online Italian lessons with the teachers of Accademia Lingua Italiana Assisi, on the days and at the times you prefer. All levels, CILS preparation."
+    },
+    "product/online-piano-piano/": {
+      "title": "Online piano piano: corso di italiano in 8 lezioni – Accademia Lingua Italiana Assisi",
+      "description": "Corso di italiano online in 8 lezioni: 6 in autoapprendimento, con il tuo ritmo, e 2 individuali faccia a faccia con un insegnante. 125 €."
+    },
+    "en/product/online-at-ease/": {
+      "title": "Online at ease: Italian course in 8 classes – Accademia Lingua Italiana Assisi",
+      "description": "Online Italian course in 8 classes: 6 self-study lessons at your own pace and 2 live-streamed one-on-one lessons with a teacher. 125 €."
     },
     "en/universities/": {
       "title": "Programs for universities in Assisi – January Term and Summer – ALI Assisi",

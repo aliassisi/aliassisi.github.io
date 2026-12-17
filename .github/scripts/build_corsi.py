@@ -14,6 +14,8 @@ Fields in a course's "en" block replace the Italian ones for English pages.
 The private and online lessons pages come from the "privati" and "online"
 blocks. Their "modello" names the template: corso-privato.html and
 corso-privato-en.html, corso-online.html and corso-online-en.html.
+The "Online piano piano" pages (English: "Online at ease") come from the
+"online_piano_piano" block and corso-piano-piano.html, corso-piano-piano-en.html.
 The Italian&Calendimaggio pages come from the "calendimaggio" block and
 corso-calendimaggio.html, corso-calendimaggio-en.html. A language with no
 "pagine" is skipped.
@@ -439,6 +441,21 @@ def contenuto_pacchetto(modello, ali, c, lingua):
     return re.sub(r"\{\{(\w+)\}\}", lambda m: valori[m.group(1)], modello)
 
 
+def contenuto_piano_piano(modello, ali, c, lingua):
+    """The online course with one price and a fixed number of lessons
+    ("online_piano_piano"): part self-study, part one-to-one."""
+    L = LINGUE[lingua]
+    valori = {
+        "prezzo": str(c["prezzo"]),
+        "iscrizione": esc(iscrizione("online_piano_piano")),
+        "scrivici": scrivici(c["nome"], L),
+        "meeting": meeting(c.get("en", c)["nome"] + " course", lingua, "small", "meeting_passo"),
+        "meeting_js": meeting_js(),
+        "altri_corsi": altri_corsi(ali, c["pagine"], lingua),
+    }
+    return re.sub(r"\{\{(\w+)\}\}", lambda m: valori[m.group(1)], modello)
+
+
 def testata_wordpress(main):
     """The page's own top section (title over the background video), with the
     Elementor wrapper it needs, closed right after it."""
@@ -500,7 +517,7 @@ def main():
         f.write(testo)
 
     a_lezione = [ali["privati"], ali["online"]]
-    for c in ali["corsi"] + a_lezione + [ali["calendimaggio"]]:
+    for c in ali["corsi"] + a_lezione + [ali["online_piano_piano"], ali["calendimaggio"]]:
         versioni = [("it", c)]
         if "en" in c:
             versioni.append(("en", {**c, **c["en"]}))
@@ -510,6 +527,9 @@ def main():
             if c is ali["calendimaggio"]:
                 nome = c["modello"] + ("" if lingua == "it" else "-" + lingua) + ".html"
                 blocco = contenuto_pacchetto(leggi_modello(nome), ali, corso, lingua)
+            elif c is ali["online_piano_piano"]:
+                nome = c["modello"] + ("" if lingua == "it" else "-" + lingua) + ".html"
+                blocco = contenuto_piano_piano(leggi_modello(nome), ali, corso, lingua)
             elif any(c is b for b in a_lezione):
                 nome = c["modello"] + ("" if lingua == "it" else "-" + lingua) + ".html"
                 chiave = "privati" if c is ali["privati"] else "online"

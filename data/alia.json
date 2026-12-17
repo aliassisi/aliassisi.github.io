@@ -620,6 +620,21 @@
       ]
     }
   },
+  "online_piano_piano": {
+    "modello": "corso-piano-piano",
+    "nome": "Online piano piano",
+    "pagine": ["product/online-piano-piano"],
+    "hero": "Studia con i tuoi tempi e incontra il tuo insegnante online, faccia a faccia.",
+    "prezzo": 125,
+    "lezioni": 8,
+    "formula": "6 lezioni in autoapprendimento + 2 individuali",
+    "en": {
+      "nome": "Online at ease",
+      "pagine": ["en/product/online-at-ease"],
+      "hero": "Study at your own pace and meet your teacher online, one-on-one.",
+      "formula": "6 self-study lessons + 2 one-on-one"
+    }
+  },
   "calendimaggio": {
     "modello": "corso-calendimaggio",
     "nome": "Italiano e Calendimaggio",

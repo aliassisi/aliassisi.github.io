@@ -5,7 +5,7 @@
         {"titolo": "STANDARD", "url": "product/corso-di-inglese-standard/"},
         {"titolo": "INTENSIVI, SUPERINTENSIVI", "url": "product-category/intensivi/"},
         {"titolo": "PRIVATI", "url": "product/private/"},
-        {"titolo": "ONLINE", "url": "product/online-italian/"},
+        {"titolo": "ONLINE", "url": "product-category/online/"},
         {"titolo": "CONFIGURATORE", "url": "configuratore/", "classe": "ali-menu-tool"}
       ]},
       {"titolo": "PROGRAMMI", "url": "product/programs/"},
@@ -34,7 +34,7 @@
         {"titolo": "STANDARD", "url": "en/product/standard-italian-course/"},
         {"titolo": "INTENSIVE, SUPERINTENSIVE", "url": "en/product-category/intensive-en/"},
         {"titolo": "PRIVATE", "url": "en/product/private/"},
-        {"titolo": "ONLINE", "url": "en/product/online-italian/"},
+        {"titolo": "ONLINE", "url": "en/product-category/online-en/"},
         {"titolo": "CONFIGURATOR", "url": "en/configuratore/", "classe": "ali-menu-tool"}
       ]},
       {"titolo": "PROGRAMS", "url": "en/product/programs/"},

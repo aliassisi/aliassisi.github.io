@@ -10,8 +10,8 @@
       "en": {"testo": "Intensive and<br>Super intensive", "url": "/en/product-category/intensive-en/"}
     },
     {
-      "it": {"testo": "Italiano online<br>con i nostri docenti", "url": "/product/online-italian/"},
-      "en": {"testo": "Italian online<br>with our teachers", "url": "/en/product/online-italian/"}
+      "it": {"testo": "Italiano online<br>con i nostri docenti", "url": "/product-category/online/"},
+      "en": {"testo": "Italian online<br>with our teachers", "url": "/en/product-category/online-en/"}
     },
     {
       "it": {"testo": "Programmi:<br>lingua, cultura,<br>eventi", "url": "/product/packages/"},
