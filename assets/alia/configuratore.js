@@ -18,7 +18,7 @@ var T=IT?{
   a_studente:'{p} a studente',prezzo_gruppo:'Il prezzo è per tutto il gruppo.',
   inizio:'Data di inizio',inizio_prev:'Date d’inizio per tutti i livelli',scegli:'— Scegli —',
   altre_date:'Altre date…',altre_lunedi:'Altre date, sempre di lunedì',
-  altre_scrivi:'Per altre date per favore, <a href="mailto:info@aliassisi.it">scrivici</a>.',
+  altre_scrivi:'Per altre date per favore, <a id="cfg-scrivici" href="mailto:info@aliassisi.it">scrivici</a>.',
   data_pref:'Data di inizio preferita',
   orari:'Gli orari delle lezioni si concordano dopo la conferma dell’iscrizione.',
   orari_online:'I giorni e gli orari delle lezioni, con cadenza settimanale o bisettimanale, si concordano alla conferma dell’iscrizione.',
@@ -88,7 +88,7 @@ var T=IT?{
   a_studente:'{p} per student',prezzo_gruppo:'The price is for the whole group.',
   inizio:'Start date',inizio_prev:'Start dates for all levels',scegli:'— Select —',
   altre_date:'Other dates…',altre_lunedi:'Other dates, always on a Monday',
-  altre_scrivi:'For other dates, please <a href="mailto:info@aliassisi.it">write to us</a>.',
+  altre_scrivi:'For other dates, please <a id="cfg-scrivici" href="mailto:info@aliassisi.it">write to us</a>.',
   data_pref:'Preferred start date',
   orari:'We agree the lesson times after confirming your enrolment.',
   orari_online:'We agree the days and times of the lessons, once or twice a week, when your enrolment is confirmed.',
@@ -197,6 +197,8 @@ var S={
 function C(){return trova(S.corso);}
 function alloggio(){return D.alloggi.filter(function(a){return a.id===S.alloggio;})[0];}
 function camera(){return alloggio().camere.filter(function(r){return r.id===S.camera;})[0];}
+/* L'email per chiedere informazioni: l'oggetto dice di quale corso. */
+function mailInfo(c){return 'mailto:'+D.email+'?subject='+encodeURIComponent(T.oggetto_info+': '+c.nome).replace(/'/g,'%27');}
 function inSede(c){return c.tipo!=='lezioni'||c.in_sede;}
 
 /* ---------- STRUTTURA ---------- */
@@ -574,7 +576,7 @@ function renderRiepilogo(){
   $('cfg-sum-lines').innerHTML=h;
   $('cfg-total').textContent=eur(totale());
   var chiuso=passato(c);
-  $('cfg-passato').innerHTML=chiuso?fmt(T.pacchetto_passato,{e:'<a href="mailto:'+D.email+'">'+D.email+'</a>'}):'';
+  $('cfg-passato').innerHTML=chiuso?fmt(T.pacchetto_passato,{e:'<a href="'+mailInfo(c)+'">'+D.email+'</a>'}):'';
   $('cfg-cta').disabled=chiuso;if(chiuso)$('cfg-form').hidden=true;
 }
 
@@ -598,6 +600,7 @@ function aggiorna(){
     var dp=$('cfg-dpref'),min=c.dal&&fromIso(c.dal)>OGGI?c.dal:iso(OGGI);
     dp.min=min;if(c.al)dp.max=c.al;else dp.removeAttribute('max');
   }
+  $('cfg-scrivici').href=mailInfo(c);
   mostra('cfg-data-sett',sett);mostra('cfg-data-nota',sett);mostra('cfg-data-lez',lez);mostra('cfg-data-pac',pac);
   $('cfg-data-pac').textContent=pac?fmt(T.dal_al,{a:giorno(fromIso(c.dal)),b:giorno(fromIso(c.al))}):'';
   if(lez)$('cfg-range').textContent='';
