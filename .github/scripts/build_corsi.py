@@ -43,7 +43,7 @@ import json
 import os
 import re
 import sys
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # python3 -I leaves the script's folder out of sys.path; load build_related.py by path.
@@ -79,6 +79,11 @@ LINGUE = {
         "nessuna_data": "Nuove date in arrivo. Scrivici per sapere quando inizia il prossimo corso.",
         "libro_titolo": "Materiale didattico", "copertina": "Copertina di {t}",
         "temi_titolo": "I temi", "iscriviti_tema": "Iscriviti con questo tema",
+        "info": "Richiesta di informazioni",
+        "meeting": "Parliamone online", "meeting_passo": "Richiedi un meeting",
+        "meeting_scegli": "Un incontro online per parlare del corso. Scegli uno o due orari (ora italiana):",
+        "meeting_altro": "Altro:", "meeting_altro_nota": "Altro giorno e orario",
+        "meeting_errore": "Scegli almeno un orario.", "meeting_invia": "Scrivi l’email",
     },
     "en": {
         "modello": "corso-contenuto-en.html",
@@ -97,8 +102,22 @@ LINGUE = {
         "nessuna_data": "New dates coming soon. Write to us to find out when the next course starts.",
         "libro_titolo": "Course materials", "copertina": "Cover of {t}",
         "temi_titolo": "The themes", "iscriviti_tema": "Enrol with this theme",
+        "info": "Information request",
+        "meeting": "Let’s talk online", "meeting_passo": "Request a meeting",
+        "meeting_scegli": "An online meeting to talk about the course. Choose one or two time slots (Italy time):",
+        "meeting_altro": "Other:", "meeting_altro_nota": "Another day and time",
+        "meeting_errore": "Choose at least one time slot.", "meeting_invia": "Write the email",
     },
 }
+
+EMAIL = "info@aliassisi.it"
+# The time slots of "Parliamone online", on every course page: how the (English)
+# email says them, then the Italian and the English page.
+ORARI_MEETING = [
+    ("Thursday 10:30 AM - 11:00 AM", "Giovedì 10:30 – 11:00", "Thursday 10:30 – 11:00 AM"),
+    ("Thursday 11:30 AM - 12:00 PM", "Giovedì 11:30 – 12:00", "Thursday 11:30 AM – 12:00 PM"),
+    ("Thursday 4:00 PM - 4:30 PM", "Giovedì 16:00 – 16:30", "Thursday 4:00 – 4:30 PM"),
+]
 
 
 def esc(s):
@@ -164,6 +183,40 @@ def periodo(a, b, L):
 def iscrizione(corso, **scelte):
     """The configurator link for a course; scelte preselect a theme or a row."""
     return CONFIGURATORE + "?" + urlencode({"corso": corso, **scelte})
+
+
+def mailto(oggetto, testo=""):
+    url = f"mailto:{EMAIL}?subject={quote(oggetto)}"
+    return url + (f"&body={quote(testo.replace(chr(10), chr(13) + chr(10)))}" if testo else "")
+
+
+def scrivici(nome, L):
+    """The link of "Scrivici": the subject says which course it is about."""
+    return esc(mailto(f"{L['info']}: {nome}"))
+
+
+def meeting(nome_en, lingua, stile="line", testo_bottone="meeting"):
+    """The "Parliamone online" button. The online course page has it under the
+    heading "Parliamone", so there it says "Richiedi un meeting". It opens the choice of time slots; the
+    email is in English on both languages' pages. meeting.js fills it in."""
+    L = LINGUE[lingua]
+    testo = ("Hello,\nI would like an online meeting to talk about my course.\n\nFull name: \n"
+             "Preferred time (Italy time): \nTime zone (city or country): \n\nThank you")
+    righe = ['<details class="meeting">', f'  <summary class="btn {stile}">{L[testo_bottone]}</summary>',
+             "  <fieldset>", f'    <legend>{L["meeting_scegli"]}</legend>']
+    righe += [f'    <label><input type="checkbox" value="{v}"> {it if lingua == "it" else en}</label>'
+              for v, it, en in ORARI_MEETING]
+    righe += [f'    <label><input type="checkbox" value=""> {L["meeting_altro"]}</label>',
+              f'    <input type="text" maxlength="120" aria-label="{L["meeting_altro_nota"]}">',
+              "  </fieldset>", f'  <p class="meeting-err" role="alert" hidden>{L["meeting_errore"]}</p>',
+              f'  <a class="btn small" href="{esc(mailto(nome_en + ": meeting request", testo))}">{L["meeting_invia"]}</a>',
+              "</details>"]
+    return "\n".join(righe)
+
+
+def meeting_js():
+    with open(os.path.join(TEMPLATES, "meeting.js"), encoding="utf-8") as f:
+        return f"<script>\n{f.read()}</script>\n"
 
 
 def libro(b, L):
@@ -304,6 +357,9 @@ def contenuto(modello, ali, c, oggi, lingua):
         "nota_prezzi": L["prezzi_mix"].format(mix=mix) if mix else L["prezzi"],
         "celle_prezzi": "".join(f'<td class="num">{t["ppw"]} €</td>' for t in tariffe),
         "iscrizione": esc(iscrizione(c["id"])),
+        "scrivici": scrivici(c["nome"], L),
+        "meeting": meeting(c.get("en", c)["nome"] + " course", lingua),
+        "meeting_js": meeting_js(),
         "altri_corsi": altri_corsi(ali, c["pagine"], lingua),
     }
     return re.sub(r"\{\{(\w+)\}\}", lambda m: valori[m.group(1)], modello)
@@ -355,6 +411,10 @@ def contenuto_lezioni(modello, ali, it, c, lingua, corso):
         "righe_prezzi": righe,
         # The main button opens the configurator on the first row.
         "iscrizione": esc(iscrizione(corso)),
+        "scrivici": scrivici(c["nome"], L),
+        "meeting": (meeting("Online Italian course", lingua, "small", "meeting_passo") if corso == "online"
+                    else meeting("Private lessons", lingua)),
+        "meeting_js": meeting_js(),
         "altri_corsi": altri_corsi(ali, c["pagine"], lingua),
     }
     if "dal" in c:
@@ -373,6 +433,7 @@ def contenuto_pacchetto(modello, ali, c, lingua):
         "periodo": periodo(dal, al, L),
         "prezzo": str(c["prezzo"]),
         "iscrizione": esc(iscrizione("calendimaggio")),
+        "scrivici": scrivici(c["nome"], L),
         "altri_corsi": altri_corsi(ali, c["pagine"], lingua),
     }
     return re.sub(r"\{\{(\w+)\}\}", lambda m: valori[m.group(1)], modello)

@@ -100,7 +100,7 @@ alia-course.css, linked from the page head. This comment does not appear in the 
           </details>
         </div>
       </div>
-      <p style="margin-top:20px;font-size:.95rem">For other dates, always on a Monday, please <a class="inl" href="mailto:info@aliassisi.it">write to us</a>. The placement test and the interview take place online, before the course starts.</p>
+      <p style="margin-top:20px;font-size:.95rem">For other dates, always on a Monday, please <a class="inl" href="{{scrivici}}">write to us</a>. The placement test and the interview take place online, before the course starts.</p>
     </div>
   </section>
 
@@ -119,9 +119,10 @@ alia-course.css, linked from the page head. This comment does not appear in the 
         </table>
       </div>
       <p style="margin-top:14px;font-size:.9rem">There are no hidden fees, and books are included.</p>
-      <p class="cta" style="display:flex;gap:16px;flex-wrap:wrap">
+      <div class="cta row">
         <a class="btn" href="{{iscrizione}}">Dates, costs and enrolment</a>
-      </p>
+        {{meeting}}
+      </div>
     </div>
   </section>
 
@@ -144,3 +145,4 @@ alia-course.css, linked from the page head. This comment does not appear in the 
     </div>
   </section>
 </div>
+{{meeting_js}}

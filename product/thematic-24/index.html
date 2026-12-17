@@ -813,7 +813,7 @@ padding-right: 30px;
           </details>
         </div>
       </div>
-      <p style="margin-top:20px;font-size:.95rem">Per altre date, sempre di lunedì, per favore, <a class="inl" href="mailto:info@aliassisi.it">scrivici</a>. Il test di livello e l’intervista si fanno online, prima dell’inizio del corso.</p>
+      <p style="margin-top:20px;font-size:.95rem">Per altre date, sempre di lunedì, per favore, <a class="inl" href="mailto:info@aliassisi.it?subject=Richiesta%20di%20informazioni%3A%20Tematico%2022">scrivici</a>. Il test di livello e l’intervista si fanno online, prima dell’inizio del corso.</p>
     </div>
   </section>
 
@@ -832,9 +832,22 @@ padding-right: 30px;
         </table>
       </div>
       <p style="margin-top:14px;font-size:.9rem">Non ci sono tasse nascoste e i libri sono inclusi.</p>
-      <p class="cta" style="display:flex;gap:16px;flex-wrap:wrap">
+      <div class="cta row">
         <a class="btn" href="../../configuratore/index.html?corso=tematico_22">Calcola date e costi / Iscriviti</a>
-      </p>
+        <details class="meeting">
+  <summary class="btn line">Parliamone online</summary>
+  <fieldset>
+    <legend>Un incontro online per parlare del corso. Scegli uno o due orari (ora italiana):</legend>
+    <label><input type="checkbox" value="Thursday 10:30 AM - 11:00 AM"> Giovedì 10:30 – 11:00</label>
+    <label><input type="checkbox" value="Thursday 11:30 AM - 12:00 PM"> Giovedì 11:30 – 12:00</label>
+    <label><input type="checkbox" value="Thursday 4:00 PM - 4:30 PM"> Giovedì 16:00 – 16:30</label>
+    <label><input type="checkbox" value=""> Altro:</label>
+    <input type="text" maxlength="120" aria-label="Altro giorno e orario">
+  </fieldset>
+  <p class="meeting-err" role="alert" hidden>Scegli almeno un orario.</p>
+  <a class="btn small" href="mailto:info@aliassisi.it?subject=Thematic%2022%20course%3A%20meeting%20request&amp;body=Hello%2C%0D%0AI%20would%20like%20an%20online%20meeting%20to%20talk%20about%20my%20course.%0D%0A%0D%0AFull%20name%3A%20%0D%0APreferred%20time%20%28Italy%20time%29%3A%20%0D%0ATime%20zone%20%28city%20or%20country%29%3A%20%0D%0A%0D%0AThank%20you">Scrivi l’email</a>
+</details>
+      </div>
     </div>
   </section>
 
@@ -861,6 +874,33 @@ padding-right: 30px;
     </div>
   </section>
 </div>
+<script>
+/* Meeting request: one or two time slots, written in the email with the visitor's time zone.
+   Without this script the email opens with those lines empty to fill in. */
+(function(){
+  var d=document.querySelector('.ali-course .meeting');if(!d)return;
+  var a=d.querySelector('a'),base=a.getAttribute('href'),box=[].slice.call(d.querySelectorAll('[type=checkbox]')),
+      other=box[box.length-1],text=d.querySelector('[type=text]'),err=d.querySelector('.meeting-err');
+  try{
+    var z=Intl.DateTimeFormat().resolvedOptions().timeZone,m=-new Date().getTimezoneOffset(),h=Math.abs(m);
+    if(z)base=base.replace('Time%20zone%20%28city%20or%20country%29%3A%20',function(){return 'Time%20zone%3A%20'+
+      encodeURIComponent(z.replace(/_/g,' ')+' (GMT'+(m<0?'-':'+')+Math.floor(h/60)+(h%60?':'+('0'+h%60).slice(-2):'')+')');});
+  }catch(e){}
+  function update(){
+    var on=box.filter(function(b){return b.checked;});
+    box.forEach(function(b){b.disabled=on.length>1&&!b.checked;});
+    text.disabled=other.disabled;
+    var v=on.map(function(b){return b===other?'Other: '+text.value.trim():b.value;}).join('; ');
+    a.href=base.replace('%28Italy%20time%29%3A%20',function(x){return x+encodeURIComponent(v);});
+    if(on.length)err.hidden=true;
+    return on.length;
+  }
+  box.forEach(function(b){b.addEventListener('change',update);});
+  text.addEventListener('input',function(){other.checked=!!text.value.trim();update();});
+  a.addEventListener('click',function(e){if(!update()){e.preventDefault();err.hidden=false;}});
+  update();
+})();
+</script>
 <!-- /ali-course -->
 			</div><!-- #main -->
 
