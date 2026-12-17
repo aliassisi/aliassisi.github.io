@@ -80,7 +80,8 @@ LINGUE = {
         "libro_titolo": "Materiale didattico", "copertina": "Copertina di {t}",
         "temi_titolo": "I temi", "iscriviti_tema": "Iscriviti con questo tema",
         "info": "Richiesta di informazioni",
-        "meeting": "Richiedi un meeting", "meeting_scegli": "Scegli uno o due orari (ora italiana):",
+        "meeting": "Parliamone online", "meeting_passo": "Richiedi un meeting",
+        "meeting_scegli": "Un incontro online per parlare del corso. Scegli uno o due orari (ora italiana):",
         "meeting_altro": "Altro:", "meeting_altro_nota": "Altro giorno e orario",
         "meeting_errore": "Scegli almeno un orario.", "meeting_invia": "Scrivi l’email",
     },
@@ -102,14 +103,15 @@ LINGUE = {
         "libro_titolo": "Course materials", "copertina": "Cover of {t}",
         "temi_titolo": "The themes", "iscriviti_tema": "Enrol with this theme",
         "info": "Information request",
-        "meeting": "Request a meeting", "meeting_scegli": "Choose one or two time slots (Italy time):",
+        "meeting": "Let’s talk online", "meeting_passo": "Request a meeting",
+        "meeting_scegli": "An online meeting to talk about the course. Choose one or two time slots (Italy time):",
         "meeting_altro": "Other:", "meeting_altro_nota": "Another day and time",
         "meeting_errore": "Choose at least one time slot.", "meeting_invia": "Write the email",
     },
 }
 
 EMAIL = "info@aliassisi.it"
-# The time slots of "Richiedi un meeting", on every course page: how the (English)
+# The time slots of "Parliamone online", on every course page: how the (English)
 # email says them, then the Italian and the English page.
 ORARI_MEETING = [
     ("Thursday 10:30 AM - 11:00 AM", "Giovedì 10:30 – 11:00", "Thursday 10:30 – 11:00 AM"),
@@ -193,13 +195,14 @@ def scrivici(nome, L):
     return esc(mailto(f"{L['info']}: {nome}"))
 
 
-def meeting(nome_en, lingua, stile="line"):
-    """The "Richiedi un meeting" button. It opens the choice of time slots; the
+def meeting(nome_en, lingua, stile="line", testo_bottone="meeting"):
+    """The "Parliamone online" button. The online course page has it under the
+    heading "Parliamone", so there it says "Richiedi un meeting". It opens the choice of time slots; the
     email is in English on both languages' pages. meeting.js fills it in."""
     L = LINGUE[lingua]
     testo = ("Hello,\nI would like an online meeting to talk about my course.\n\nFull name: \n"
              "Preferred time (Italy time): \nTime zone (city or country): \n\nThank you")
-    righe = ['<details class="meeting">', f'  <summary class="btn {stile}">{L["meeting"]}</summary>',
+    righe = ['<details class="meeting">', f'  <summary class="btn {stile}">{L[testo_bottone]}</summary>',
              "  <fieldset>", f'    <legend>{L["meeting_scegli"]}</legend>']
     righe += [f'    <label><input type="checkbox" value="{v}"> {it if lingua == "it" else en}</label>'
               for v, it, en in ORARI_MEETING]
@@ -409,7 +412,7 @@ def contenuto_lezioni(modello, ali, it, c, lingua, corso):
         # The main button opens the configurator on the first row.
         "iscrizione": esc(iscrizione(corso)),
         "scrivici": scrivici(c["nome"], L),
-        "meeting": (meeting("Online Italian course", lingua, "small") if corso == "online"
+        "meeting": (meeting("Online Italian course", lingua, "small", "meeting_passo") if corso == "online"
                     else meeting("Private lessons", lingua)),
         "meeting_js": meeting_js(),
         "altri_corsi": altri_corsi(ali, c["pagine"], lingua),

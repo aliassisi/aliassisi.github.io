@@ -61,7 +61,7 @@ and run the build script.
   to a Google Apps Script (`.github/apps-script/`, set up as in its `ISTRUZIONI.md`):
   its URL is `"invio"` in `data/configuratore.json`. Empty, or if sending fails, the
   form falls back to an email the student sends (mailto).
-- "Richiedi un meeting": the time slots are `ORARI_MEETING` in `build_corsi.py`, one list for all
+- "Parliamone online" ("Richiedi un meeting" on the online course): the time slots are `ORARI_MEETING` in `build_corsi.py`, one list for all
   course pages. It opens an email in English, with the course in the subject.
 - Styles: `.github/templates/alia-course.css`, copied to `assets/alia/`, limited to
   `.ali-course`. Its reset block undoes theme rules on tables, `dt`, `small`, links.
