@@ -709,10 +709,19 @@ padding-right: 30px;
         <div>
           <h3>1. Parliamone</h3>
           <p>Prenota un meeting online per parlare del tuo corso.</p>
+          <details class="meeting">
+            <summary class="btn small">Richiedi un meeting</summary>
+            <p>Scegli il giorno:</p>
+            <ul>
+              <li><a class="btn small" href="mailto:info@aliassisi.it?subject=Online%20meeting%20request&amp;body=Hello%2C%0D%0AI%20would%20like%20an%20online%20meeting%20to%20talk%20about%20my%20course.%0D%0A%0D%0AFull%20name%3A%20%0D%0APreferred%20day%3A%20Tuesday%0D%0APreferred%20time%3A%20%0D%0ATime%20zone%20%28city%20or%20country%29%3A%20%0D%0A%0D%0AThank%20you">Martedì</a></li>
+              <li><a class="btn small" href="mailto:info@aliassisi.it?subject=Online%20meeting%20request&amp;body=Hello%2C%0D%0AI%20would%20like%20an%20online%20meeting%20to%20talk%20about%20my%20course.%0D%0A%0D%0AFull%20name%3A%20%0D%0APreferred%20day%3A%20Thursday%0D%0APreferred%20time%3A%20%0D%0ATime%20zone%20%28city%20or%20country%29%3A%20%0D%0A%0D%0AThank%20you">Giovedì</a></li>
+              <li><a class="btn small" href="mailto:info@aliassisi.it?subject=Online%20meeting%20request&amp;body=Hello%2C%0D%0AI%20would%20like%20an%20online%20meeting%20to%20talk%20about%20my%20course.%0D%0A%0D%0AFull%20name%3A%20%0D%0APreferred%20day%20%28other%20than%20Tuesday%20or%20Thursday%29%3A%20%0D%0APreferred%20time%3A%20%0D%0ATime%20zone%20%28city%20or%20country%29%3A%20%0D%0A%0D%0AThank%20you">Altro giorno</a></li>
+            </ul>
+          </details>
         </div>
         <div>
           <h3>2. Il test</h3>
-          <p>Se non sei un principiante, il test si svolge on line, prima dell'inizio del corso.</p>
+          <p>Se non sei un principiante, il test, scritto e orale, si svolge on line prima dell'inizio del corso.</p>
         </div>
         <div>
           <h3>3. Gli orari</h3>
@@ -774,6 +783,19 @@ padding-right: 30px;
     </div>
   </section>
 </div>
+<script>
+/* Writes the visitor's time zone in the meeting emails. If it fails, the line stays empty to fill in. */
+(function(){
+  try{
+    var z=Intl.DateTimeFormat().resolvedOptions().timeZone,m=-new Date().getTimezoneOffset(),h=Math.abs(m);
+    if(!z)return;
+    var t=z.replace(/_/g,' ')+' (GMT'+(m<0?'-':'+')+Math.floor(h/60)+(h%60?':'+('0'+h%60).slice(-2):'')+')';
+    document.querySelectorAll('.ali-course .meeting a').forEach(function(a){
+      a.href=a.getAttribute('href').replace('Time%20zone%20%28city%20or%20country%29%3A%20','Time%20zone%3A%20'+encodeURIComponent(t));
+    });
+  }catch(e){}
+})();
+</script>
 <!-- /ali-course -->
 			</div><!-- #main -->
 
