@@ -96,6 +96,11 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://aliassisi.it/product-category/intensivi/"/>
   </url>
   <url>
+    <loc>https://aliassisi.it/en/product-category/online-en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aliassisi.it/en/product-category/online-en/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://aliassisi.it/product-category/online/"/>
+  </url>
+  <url>
     <loc>https://aliassisi.it/en/product/bacio-italianchocolate/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://aliassisi.it/en/product/bacio-italianchocolate/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://aliassisi.it/product/bacio-italianchocolate/"/>
@@ -124,6 +129,11 @@
     <loc>https://aliassisi.it/en/product/italiancookingfood/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://aliassisi.it/en/product/italiancookingfood/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://aliassisi.it/product/italiancookingfood/"/>
+  </url>
+  <url>
+    <loc>https://aliassisi.it/en/product/online-at-ease/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aliassisi.it/en/product/online-at-ease/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://aliassisi.it/product/online-piano-piano/"/>
   </url>
   <url>
     <loc>https://aliassisi.it/en/product/online-italian/</loc>
@@ -262,6 +272,11 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://aliassisi.it/product-category/intensivi/"/>
   </url>
   <url>
+    <loc>https://aliassisi.it/product-category/online/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aliassisi.it/en/product-category/online-en/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://aliassisi.it/product-category/online/"/>
+  </url>
+  <url>
     <loc>https://aliassisi.it/product/bacio-italianchocolate/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://aliassisi.it/en/product/bacio-italianchocolate/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://aliassisi.it/product/bacio-italianchocolate/"/>
@@ -295,6 +310,11 @@
     <loc>https://aliassisi.it/product/online-italian/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://aliassisi.it/en/product/online-italian/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://aliassisi.it/product/online-italian/"/>
+  </url>
+  <url>
+    <loc>https://aliassisi.it/product/online-piano-piano/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aliassisi.it/en/product/online-at-ease/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://aliassisi.it/product/online-piano-piano/"/>
   </url>
   <url>
     <loc>https://aliassisi.it/product/private/</loc>
