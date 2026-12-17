@@ -21,6 +21,7 @@ var T=IT?{
   altre_scrivi:'Per altre date per favore, <a href="mailto:info@aliassisi.it">scrivici</a>.',
   data_pref:'Data di inizio preferita',
   orari:'Gli orari delle lezioni si concordano dopo la conferma dell’iscrizione.',
+  orari_online:'I giorni e gli orari delle lezioni, con cadenza settimanale o bisettimanale, si concordano alla conferma dell’iscrizione.',
   disponibili_dal:'Lezioni dal {a} al {b}.',
   durata:'Durata',settimana:'settimana',settimane:'settimane',
   tariffa_una:'tariffa per {n}',tariffa_da:'tariffa da {a} settimane in su',tariffa_ab:'tariffa per {a}–{b} settimane',
@@ -90,6 +91,7 @@ var T=IT?{
   altre_scrivi:'For other dates, please <a href="mailto:info@aliassisi.it">write to us</a>.',
   data_pref:'Preferred start date',
   orari:'We agree the lesson times after confirming your enrolment.',
+  orari_online:'We agree the days and times of the lessons, once or twice a week, when your enrolment is confirmed.',
   disponibili_dal:'Lessons from {a} to {b}.',
   durata:'Duration',settimana:'week',settimane:'weeks',
   tariffa_una:'{n} rate',tariffa_da:'{a}+ weeks rate',tariffa_ab:'{a}–{b} weeks rate',
@@ -606,7 +608,7 @@ function aggiorna(){
     $('cfg-tier-hint').innerHTML='<i class="ti ti-tag" style="font-size:13px;vertical-align:-2px"></i> '+nomeTariffa(t)+' · '+eur(t.ppw)+' '+T.a_sett;
   }
   renderSoggiorno();
-  if(lez)$('cfg-range').innerHTML=(c.dal&&c.al?esc(fmt(T.disponibili_dal,{a:giorno(fromIso(c.dal)),b:giorno(fromIso(c.al))}))+' ':'')+T.orari;
+  if(lez)$('cfg-range').innerHTML=(c.dal&&c.al?esc(fmt(T.disponibili_dal,{a:giorno(fromIso(c.dal)),b:giorno(fromIso(c.al))}))+' ':'')+(inSede(c)?T.orari:T.orari_online);
   mostra('s-alloggio',inSede(c));mostra('s-extra',inSede(c));
   if(!inSede(c)){S.alloggio='nessuno';S.extra=[];}
   $('cfg-salloggio-num').textContent=S.settAlloggio;$('cfg-salloggio-lbl').textContent=S.settAlloggio===1?T.settimana:T.settimane;
