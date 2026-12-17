@@ -399,7 +399,7 @@ padding-right: 30px;
 </style>
 <link rel='stylesheet' id='ali-footer-css' href='../../assets/alia/footer.css?v=07cbc8f2' media='all' />
 <link rel='stylesheet' id='ali-hero-css' href='../../assets/alia/hero.css?v=859efa1d' media='all' />
-<link rel="stylesheet" id="ali-course-css" href="../../assets/alia/alia-course.css?v=886cb3a9">
+<link rel="stylesheet" id="ali-course-css" href="../../assets/alia/alia-course.css?v=723c7cc9">
 <link rel='stylesheet' id='ali-map-css' href='../../assets/alia/map.css?v=00c93d2f' media='all' />
 <script src='../../assets/alia/map.js?v=f6719861' defer></script>
 <!-- seo:start -->
@@ -724,7 +724,15 @@ padding-right: 30px;
         <div>
           <h3>1. Parliamone</h3>
           <p>Prenota un meeting online per parlare del tuo corso.</p>
-          <p><a id="ali-meeting" class="btn small" href="mailto:info@aliassisi.it?subject=Richiesta%20di%20un%20meeting%20online&amp;body=Buongiorno%2C%0D%0Avorrei%20un%20meeting%20online%20per%20parlare%20del%20mio%20corso.%0D%0A%0D%0ANome%20e%20cognome%3A%20%0D%0AGiorni%20e%20orari%20preferiti%3A%20%0D%0AFuso%20orario%20%28citt%C3%A0%20o%20Paese%29%3A%20%0D%0A%0D%0AGrazie">Richiedi un meeting</a></p>
+          <details class="meeting">
+            <summary class="btn small">Richiedi un meeting</summary>
+            <p>Scegli il giorno:</p>
+            <ul>
+              <li><a class="btn small" href="mailto:info@aliassisi.it?subject=Online%20meeting%20request&amp;body=Hello%2C%0D%0AI%20would%20like%20an%20online%20meeting%20to%20talk%20about%20my%20course.%0D%0A%0D%0AFull%20name%3A%20%0D%0APreferred%20day%3A%20Tuesday%0D%0APreferred%20time%3A%20%0D%0ATime%20zone%20%28city%20or%20country%29%3A%20%0D%0A%0D%0AThank%20you">Martedì</a></li>
+              <li><a class="btn small" href="mailto:info@aliassisi.it?subject=Online%20meeting%20request&amp;body=Hello%2C%0D%0AI%20would%20like%20an%20online%20meeting%20to%20talk%20about%20my%20course.%0D%0A%0D%0AFull%20name%3A%20%0D%0APreferred%20day%3A%20Thursday%0D%0APreferred%20time%3A%20%0D%0ATime%20zone%20%28city%20or%20country%29%3A%20%0D%0A%0D%0AThank%20you">Giovedì</a></li>
+              <li><a class="btn small" href="mailto:info@aliassisi.it?subject=Online%20meeting%20request&amp;body=Hello%2C%0D%0AI%20would%20like%20an%20online%20meeting%20to%20talk%20about%20my%20course.%0D%0A%0D%0AFull%20name%3A%20%0D%0APreferred%20day%20%28other%20than%20Tuesday%20or%20Thursday%29%3A%20%0D%0APreferred%20time%3A%20%0D%0ATime%20zone%20%28city%20or%20country%29%3A%20%0D%0A%0D%0AThank%20you">Altro giorno</a></li>
+            </ul>
+          </details>
         </div>
         <div>
           <h3>2. Il test</h3>
@@ -791,14 +799,15 @@ padding-right: 30px;
   </section>
 </div>
 <script>
-/* Writes the visitor's time zone in the meeting email. If it fails, the line stays empty to fill in. */
+/* Writes the visitor's time zone in the meeting emails. If it fails, the line stays empty to fill in. */
 (function(){
-  var a=document.getElementById('ali-meeting');
   try{
     var z=Intl.DateTimeFormat().resolvedOptions().timeZone,m=-new Date().getTimezoneOffset(),h=Math.abs(m);
-    if(!a||!z)return;
+    if(!z)return;
     var t=z.replace(/_/g,' ')+' (GMT'+(m<0?'-':'+')+Math.floor(h/60)+(h%60?':'+('0'+h%60).slice(-2):'')+')';
-    a.href=a.getAttribute('href').replace(/(Fuso%20orario|Time%20zone)%20%28.*?%29%3A%20/,function(x,l){return l+'%3A%20'+encodeURIComponent(t);});
+    document.querySelectorAll('.ali-course .meeting a').forEach(function(a){
+      a.href=a.getAttribute('href').replace('Time%20zone%20%28city%20or%20country%29%3A%20','Time%20zone%3A%20'+encodeURIComponent(t));
+    });
   }catch(e){}
 })();
 </script>

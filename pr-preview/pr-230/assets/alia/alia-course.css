@@ -113,6 +113,14 @@
 .ali-course .themes.steps{grid-template-columns:repeat(4,1fr);gap:24px}
 @media(max-width:900px){.ali-course .themes.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.ali-course .themes.steps{grid-template-columns:1fr}}
+/* Meeting request: the button opens the choice of day */
+.ali-course .meeting summary{display:inline-block;cursor:pointer;list-style:none}
+.ali-course .meeting summary::-webkit-details-marker{display:none}
+.ali-course .meeting[open] summary{background:var(--ink);color:var(--white)}
+.ali-course .meeting p{margin:14px 0 8px}
+.ali-course .meeting ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.ali-course .meeting li{margin:0;padding:0;border:0}
+.ali-course .meeting li::before{content:none}
 .ali-course .others{list-style:none;margin:0;padding:0}
 /* Filetto sopra "Altri corsi": lo separa dal contenuto della pagina. */
 .ali-course section:has(.others)>.wrap::before{content:"";display:block;border-top:1px solid var(--deep);margin-bottom:56px}
