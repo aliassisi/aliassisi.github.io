@@ -42,7 +42,15 @@ alia-course.css. This comment does not appear in the pages.
         <div>
           <h3>1. Let’s talk</h3>
           <p>Book an online meeting or a free trial lesson to plan your course.</p>
-          <p><a id="ali-meeting" class="btn small" href="mailto:info@aliassisi.it?subject=Online%20meeting%20request&amp;body=Hello%2C%0D%0AI%20would%20like%20an%20online%20meeting%20to%20talk%20about%20my%20course.%0D%0A%0D%0AFull%20name%3A%20%0D%0APreferred%20days%20and%20times%3A%20%0D%0ATime%20zone%20%28city%20or%20country%29%3A%20%0D%0A%0D%0AThank%20you">Request a meeting</a></p>
+          <details class="meeting">
+            <summary class="btn small">Request a meeting</summary>
+            <p>Choose the day:</p>
+            <ul>
+              <li><a class="btn small" href="mailto:info@aliassisi.it?subject=Online%20meeting%20request&amp;body=Hello%2C%0D%0AI%20would%20like%20an%20online%20meeting%20to%20talk%20about%20my%20course.%0D%0A%0D%0AFull%20name%3A%20%0D%0APreferred%20day%3A%20Tuesday%0D%0APreferred%20time%3A%20%0D%0ATime%20zone%20%28city%20or%20country%29%3A%20%0D%0A%0D%0AThank%20you">Tuesday</a></li>
+              <li><a class="btn small" href="mailto:info@aliassisi.it?subject=Online%20meeting%20request&amp;body=Hello%2C%0D%0AI%20would%20like%20an%20online%20meeting%20to%20talk%20about%20my%20course.%0D%0A%0D%0AFull%20name%3A%20%0D%0APreferred%20day%3A%20Thursday%0D%0APreferred%20time%3A%20%0D%0ATime%20zone%20%28city%20or%20country%29%3A%20%0D%0A%0D%0AThank%20you">Thursday</a></li>
+              <li><a class="btn small" href="mailto:info@aliassisi.it?subject=Online%20meeting%20request&amp;body=Hello%2C%0D%0AI%20would%20like%20an%20online%20meeting%20to%20talk%20about%20my%20course.%0D%0A%0D%0AFull%20name%3A%20%0D%0APreferred%20day%20%28other%20than%20Tuesday%20or%20Thursday%29%3A%20%0D%0APreferred%20time%3A%20%0D%0ATime%20zone%20%28city%20or%20country%29%3A%20%0D%0A%0D%0AThank%20you">Another day</a></li>
+            </ul>
+          </details>
         </div>
         <div>
           <h3>2. The test</h3>
@@ -103,14 +111,15 @@ alia-course.css. This comment does not appear in the pages.
   </section>
 </div>
 <script>
-/* Writes the visitor's time zone in the meeting email. If it fails, the line stays empty to fill in. */
+/* Writes the visitor's time zone in the meeting emails. If it fails, the line stays empty to fill in. */
 (function(){
-  var a=document.getElementById('ali-meeting');
   try{
     var z=Intl.DateTimeFormat().resolvedOptions().timeZone,m=-new Date().getTimezoneOffset(),h=Math.abs(m);
-    if(!a||!z)return;
+    if(!z)return;
     var t=z.replace(/_/g,' ')+' (GMT'+(m<0?'-':'+')+Math.floor(h/60)+(h%60?':'+('0'+h%60).slice(-2):'')+')';
-    a.href=a.getAttribute('href').replace(/(Fuso%20orario|Time%20zone)%20%28.*?%29%3A%20/,function(x,l){return l+'%3A%20'+encodeURIComponent(t);});
+    document.querySelectorAll('.ali-course .meeting a').forEach(function(a){
+      a.href=a.getAttribute('href').replace('Time%20zone%20%28city%20or%20country%29%3A%20','Time%20zone%3A%20'+encodeURIComponent(t));
+    });
   }catch(e){}
 })();
 </script>
