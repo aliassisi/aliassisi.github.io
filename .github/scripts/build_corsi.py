@@ -447,6 +447,8 @@ def contenuto_piano_piano(modello, ali, c, lingua):
     L = LINGUE[lingua]
     valori = {
         "prezzo": str(c["prezzo"]),
+        "prezzo_duo": str(c["prezzo_duo"]),
+        "prezzo_tre": str(c["prezzo_tre"]),
         "iscrizione": esc(iscrizione("online_piano_piano")),
         "scrivici": scrivici(c["nome"], L),
         "meeting": meeting(c.get("en", c)["nome"] + " course", lingua, "small", "meeting_passo"),

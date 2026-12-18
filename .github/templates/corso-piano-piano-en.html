@@ -12,7 +12,7 @@ Italian fields). Styles are in alia-course.css. This comment does not appear in 
         <div><dt>Course</dt><dd>8 classes<small>6 self-study + 2 one-on-one</small></dd></div>
         <div><dt>Levels</dt><dd>Beginner to B1</dd></div>
         <div><dt>Where</dt><dd>Online<small>online platform and virtual classroom</small></dd></div>
-        <div><dt>Price</dt><dd>{{prezzo}} €<small>the whole course</small></dd></div>
+        <div><dt>Price</dt><dd>{{prezzo_tre}}–{{prezzo}} €<small>per person, the whole course</small></dd></div>
       </dl>
     </div>
   </section>
@@ -63,10 +63,18 @@ Italian fields). Styles are in alia-course.css. This comment does not appear in 
       <h2>Fees</h2>
       <div class="tablewrap">
         <table class="prices">
-          <thead><tr><th>Course</th><th class="num">Price</th><th>Enrol</th></tr></thead>
+          <thead><tr><th>Option</th><th class="num">Price</th><th>Enrol</th></tr></thead>
           <tbody><tr>
-            <td>At ease<small>6 self-study classes + 2 live-streamed one-on-one classes</small></td>
-            <td class="num">{{prezzo}} €</td>
+            <td>One-to-one<small>1 student</small></td>
+            <td class="num">{{prezzo}} €<small>per person</small></td>
+            <td><a class="btn small" href="{{iscrizione}}">Enrol</a></td>
+          </tr><tr>
+            <td>Duo<small>2 students who enrol at the same time</small></td>
+            <td class="num">{{prezzo_duo}} €<small>per person</small></td>
+            <td><a class="btn small" href="{{iscrizione}}">Enrol</a></td>
+          </tr><tr>
+            <td>Three-to-one<small>3 students who enrol at the same time</small></td>
+            <td class="num">{{prezzo_tre}} €<small>per person</small></td>
             <td><a class="btn small" href="{{iscrizione}}">Enrol</a></td>
           </tr></tbody>
         </table>
