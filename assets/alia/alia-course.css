@@ -141,3 +141,12 @@
 @media(max-width:800px){.ali-course .media{grid-template-columns:1fr;gap:24px}}
 .ali-course .video{position:relative;aspect-ratio:16/9;max-width:860px;background:var(--deep)}
 .ali-course .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ali-course .week.passo{grid-template-columns:repeat(4,1fr);gap:8px}
+.ali-course .week.passo .col{display:flex;flex-direction:column;gap:6px}
+.ali-course .week.passo .am{flex:1;justify-content:center}
+.ali-course .week .bars i.ss{background:rgba(255,255,255,.85);border-color:transparent}
+.ali-course .legenda{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:.85rem}
+.ali-course .legenda i{display:inline-block;width:22px;height:10px;margin-right:8px;vertical-align:middle;border-radius:1px}
+.ali-course .legenda i.ss{background:var(--white);box-shadow:inset 0 0 0 1px var(--deep)}
+.ali-course .legenda i.on{background:var(--gold)}
+@media(max-width:620px){.ali-course .week.passo{grid-template-columns:repeat(2,1fr)}.ali-course .week.passo .n{font-size:.85rem}}
