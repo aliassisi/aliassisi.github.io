@@ -625,7 +625,7 @@
     "nome": "Piano piano",
     "pagine": ["product/online-piano-piano"],
     "hero": "Studia con i tuoi tempi e incontra il tuo insegnante online, faccia a faccia.",
-    "prezzo": 125,
+    "prezzo": 125, "prezzo_duo": 100, "prezzo_tre": 90,
     "lezioni": 8,
     "formula": "6 lezioni in autoapprendimento + 2 individuali online",
     "en": {
