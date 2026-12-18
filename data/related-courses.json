@@ -80,9 +80,9 @@
     },
     "online_piano_piano": {
       "it": {"titolo": "Piano piano", "url": "product/online-piano-piano",
-             "sottotitolo": ["6 lezioni in autoapprendimento", "+ 2 individuali online"]},
+             "sottotitolo": ["6 lezioni in autoapprendimento", "+ 2 in diretta online"]},
       "en": {"titolo": "At ease", "url": "en/product/online-at-ease",
-             "sottotitolo": ["6 self-study classes", "+ 2 one-on-one online"]},
+             "sottotitolo": ["6 self-study classes", "+ 2 live-streamed online"]},
       "suggerimenti": ["online", "privati", "programmi"]
     },
     "programmi": {
