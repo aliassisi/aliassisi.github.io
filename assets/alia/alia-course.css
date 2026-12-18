@@ -141,3 +141,6 @@
 @media(max-width:800px){.ali-course .media{grid-template-columns:1fr;gap:24px}}
 .ali-course .video{position:relative;aspect-ratio:16/9;max-width:860px;background:var(--deep)}
 .ali-course .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ali-course table.ritmo{min-width:0}
+.ali-course .ritmo .live{display:inline-block;background:var(--gold);padding:3px 10px;border-radius:2px;white-space:nowrap}
+@media(max-width:600px){.ali-course .ritmo th,.ali-course .ritmo td{padding:10px 5px;font-size:.85rem}.ali-course .ritmo .live{padding:2px 6px}}
