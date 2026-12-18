@@ -35,6 +35,7 @@ var T=IT?{
   disponibili:'Disponibili',scelti:'Scelti',trascina:'Trascina qui i servizi',togli:'Togli',
   chiusure:'Giorni di chiusura della scuola nel periodo',giorno_chiuso:'giorno senza lezioni',giorni_chiusi:'giorni senza lezioni',
   sett_saltate:'Le settimane in cui la scuola è chiusa non contano: il corso riprende dopo la pausa.',
+  di_chiusura:'{n} di chiusura',alloggio_chiusure:'Comprende le settimane di chiusura della scuola durante il soggiorno.',
   incluse:'Incluso ogni settimana del corso',speciali:'Attività speciali durante il soggiorno',
   nessuna_attivita:'In queste date non ci sono attività speciali.',
   riepilogo:'Riepilogo dei costi',fine:'Fine',scegli_data:'Scegli una data di inizio',
@@ -105,6 +106,7 @@ var T=IT?{
   disponibili:'Available',scelti:'Selected',trascina:'Drag services here',togli:'Remove',
   chiusure:'School closure days in your stay',giorno_chiuso:'day without lessons',giorni_chiusi:'days without lessons',
   sett_saltate:'Weeks when the school is closed do not count: your course carries on after the break.',
+  di_chiusura:'{n} closed',alloggio_chiusure:'It includes the weeks the school is closed during your stay.',
   incluse:'Included every week of your course',speciali:'Special activities during your stay',
   nessuna_attivita:'No special activities are scheduled in these dates.',
   riepilogo:'Cost summary',fine:'End',scegli_data:'Select a start date',
@@ -426,21 +428,24 @@ function fineCorso(){
   if(c.tipo!=='settimane'||!S.inizio)return null;
   return settimaneCorso(S.inizio,S.settimane).fine;
 }
-/* Conta n settimane con almeno un giorno di lezione dal lunedì "inizio". saltate = settimane chiuse in mezzo. */
+/* Conta n settimane con almeno un giorno di lezione dal lunedì "inizio". saltate = settimane chiuse in mezzo
+   (dopo la prima settimana di lezione: lo studente è già ad Assisi e paga l'alloggio anche per quelle). */
 function settimaneCorso(inizio,n){
   var lun=new Date(inizio),fine=null,saltate=0;
   for(var k=0;n>0&&k<200;k++){
     var ultimo=null;
     for(var g=0;g<5;g++){var d=new Date(lun);d.setDate(d.getDate()+g);if(!chiuso(d))ultimo=d;}
-    if(ultimo){fine=ultimo;n--;}else saltate++;
+    if(ultimo){fine=ultimo;n--;}else if(fine)saltate++;
     lun.setDate(lun.getDate()+7);
   }
   return {fine:fine,saltate:saltate};
 }
 function inizio(){var c=C();return c.tipo==='pacchetto'?fromIso(c.dal):S.inizio;}
+/* Settimane di chiusura che cadono nel soggiorno: l'alloggio le conta. */
+function settChiuse(){var c=C();return c.tipo==='settimane'&&S.inizio?settimaneCorso(S.inizio,S.settimane).saltate:0;}
 function settAlloggio(){
   var c=C();
-  if(c.tipo==='settimane')return S.settimane;
+  if(c.tipo==='settimane')return S.settimane+settChiuse();
   if(c.tipo==='pacchetto')return Math.max(1,Math.round(((fromIso(c.al)-fromIso(c.dal))/864e5+1)/7));
   return S.settAlloggio;
 }
@@ -506,7 +511,7 @@ function renderAlloggi(){
     sub.appendChild(box2);
   }
   if(a.senza_prezzo)nota.textContent=a.nota_lunga;
-  else if(a.id!=='nessuno')nota.textContent=fmt(T.stima_nota,{n:settimane(w)})+(a.id==='indipendente'?' '+T.indip_nota:'')+' '+T.alloggio_giorno_prima;
+  else if(a.id!=='nessuno')nota.textContent=fmt(T.stima_nota,{n:settimane(w)})+(settChiuse()?' '+T.alloggio_chiusure:'')+(a.id==='indipendente'?' '+T.indip_nota:'')+' '+T.alloggio_giorno_prima;
 }
 
 /* ---------- EXTRA ---------- */
@@ -564,7 +569,7 @@ function voci(){
     if(a.id==='nessuno')v.push([T.nessun_alloggio,'',null]);
     /* Senza prezzo (il monastero): nessun importo, non entra nel totale. */
     else if(a.senza_prezzo)v.push([a.nome,settimane(w),null]);
-    else v.push([a.nome+(a.camere.length?' · '+camera().nome:''),settimane(w)+', '+T.stima,prezzoAlloggioScelto(w)]);
+    else v.push([a.nome+(a.camere.length?' · '+camera().nome:''),settimane(w)+(settChiuse()?', '+fmt(T.di_chiusura,{n:settChiuse()}):'')+', '+T.stima,prezzoAlloggioScelto(w)]);
     S.extra.forEach(function(id){var e=extra(id);v.push([e.nome,e.nota,e.prezzo]);});
   }
   return v;
